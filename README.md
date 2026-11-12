@@ -24,8 +24,12 @@ cd car-recommender
 docker compose up --build
 ```
 
-Dat is alles. Open daarna **http://localhost:8000/docs** – daar kan je alle endpoints uitproberen
-(klik op een endpoint → **Try it out** → **Execute**).
+Dat is alles. Daarna draaien er twee adressen:
+
+| Adres | Wat |
+|---|---|
+| **http://localhost:8090** | **AutoMatch** – de webinterface: filters kiezen, aanbevelingen als kaartjes, "Vergelijkbare" auto's |
+| **http://localhost:8000/docs** | De API-documentatie (Swagger): klik op een endpoint → **Try it out** → **Execute** |
 
 | Wat | Commando |
 |---|---|
@@ -48,7 +52,8 @@ In `.env.example` staan alle variabelen, zonder echte waarden.
 
 | Variabele | Standaard | Betekenis |
 |---|---|---|
-| `API_PORT` | `8000` | Poort op je eigen computer |
+| `API_PORT` | `8000` | Poort van de API op je eigen computer |
+| `FRONTEND_PORT` | `8090` | Poort van de webinterface op je eigen computer |
 | `CARS_DATA_PATH` | `/app/data/processed/cars_clean.csv.gz` | Pad naar de dataset in de container |
 
 ---
@@ -56,21 +61,27 @@ In `.env.example` staan alle variabelen, zonder echte waarden.
 ## Architectuur
 
 ```
-                 docker compose
- ┌──────────────────────────────────────────────┐
- │  api  (altijd)                               │
- │  FastAPI + uvicorn, poort 8000               │   ← http://localhost:8000/docs
- │  data → recommender → endpoints              │
- ├──────────────────────────────────────────────┤
- │  prepare  (eenmalige job, op aanvraag)       │
- │  ruwe CSV (222 MB) → cars_clean.csv.gz (5 MB)│
- └──────────────────────────────────────────────┘
+                       docker compose
+ ┌────────────────────────────────────────────────────────┐
+ │  frontend  (nginx, poort 8090)                         │  ← http://localhost:8090
+ │  HTML/CSS/JS  ──  /api/*  ──┐                          │
+ │                             ▼                          │
+ │  api  (FastAPI + uvicorn, poort 8000)                  │  ← http://localhost:8000/docs
+ │  data → recommender → endpoints                        │
+ ├────────────────────────────────────────────────────────┤
+ │  prepare  (eenmalige job, op aanvraag)                 │
+ │  ruwe CSV (222 MB) → cars_clean.csv.gz (5 MB)          │
+ └────────────────────────────────────────────────────────┘
 ```
+
+De browser praat enkel met de frontend; nginx stuurt alles onder `/api/` door naar de API-container
+(daardoor is geen CORS-configuratie nodig). De frontend start pas als de API *healthy* is.
 
 De engine is opgesplitst in logische componenten:
 
 | Component | Code | Verantwoordelijkheid |
 |---|---|---|
+| **Webinterface** | `frontend/` | Statische site (nginx) + doorsturen van `/api/` naar de API |
 | **Data-voorbereiding** | `scripts/prepare_data.py` | Ruwe dataset opkuisen en verkleinen (eenmalig) |
 | **Data-laag** | `app/data/loader.py` | Dataset inladen; enige plek die weet waar de data staat |
 | **Recommender** | `app/recommender/baseline.py` | Aanbevelingslogica, los van HTTP |
@@ -92,6 +103,10 @@ car-recommender/
 │   ├── schemas.py              # response-modellen (Pydantic)
 │   ├── data/loader.py          # data inladen
 │   └── recommender/baseline.py # aanbevelingslogica
+├── frontend/                   # webinterface (eigen container)
+│   ├── Dockerfile              # nginx-image
+│   ├── nginx.conf              # statische files + /api/ → api-container
+│   └── index.html, style.css, app.js
 ├── scripts/prepare_data.py     # ruwe dataset -> compacte dataset
 ├── data/
 │   ├── raw/                    # ruwe CSV (niet in git, te groot)
@@ -112,8 +127,8 @@ Bij **elke push** en elke pull request draait `.github/workflows/ci.yml` automat
 
 1. **Tests** – Python 3.12 installeren, dependencies installeren, `pytest` draaien.
 2. **Docker build + smoke test** – enkel als de tests slagen: image bouwen, de stack starten met
-   `docker compose up --wait` (wacht op de healthcheck) en controleren of `/health` en
-   `/recommendations/popular` antwoorden.
+   `docker compose up --wait` (wacht op de healthchecks) en controleren of de API (`/health`,
+   `/recommendations/popular`) en de frontend (ook via `/api/health`) antwoorden.
 
 Het resultaat staat in het tabblad **Actions** van de repository (groen vinkje = geslaagd).
 

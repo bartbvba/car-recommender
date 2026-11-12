@@ -11,7 +11,19 @@ services:
       - "${API_PORT:-8000}:8000"
     restart: unless-stopped
 
-  # Component 2: data-voorbereiding (eenmalige job, enkel op aanvraag)
+  # Component 2: de webinterface (nginx), stuurt /api/ door naar de API
+  frontend:
+    build: ./frontend
+    image: car-recommender-frontend
+    container_name: car-recommender-frontend
+    ports:
+      - "${FRONTEND_PORT:-8090}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Component 3: data-voorbereiding (eenmalige job, enkel op aanvraag)
   # docker compose --profile prepare run --rm prepare
   prepare:
     build: .
