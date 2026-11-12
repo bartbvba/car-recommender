@@ -1,0 +1,23 @@
+services:
+  # Component 1: de recommender-API (draait altijd)
+  api:
+    build: .
+    image: car-recommender-api
+    container_name: car-recommender-api
+    env_file:
+      - path: .env
+        required: false # werkt ook zonder .env, dan gelden de standaardwaarden
+    ports:
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  # Component 2: data-voorbereiding (eenmalige job, enkel op aanvraag)
+  # docker compose --profile prepare run --rm prepare
+  prepare:
+    build: .
+    image: car-recommender-api
+    profiles: ["prepare"]
+    command: python scripts/prepare_data.py --input data/raw/cars_dataset.csv
+    user: root
+    volumes:
+      - ./data:/app/data

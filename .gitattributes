@@ -1,0 +1,3 @@
+# Unix-regeleindes in de repo, zodat bestanden ook in Linux-containers en GitHub Actions kloppen
+* text=auto eol=lf
+*.gz binary
