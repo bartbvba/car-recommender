@@ -8,8 +8,18 @@ Aanbevelingssysteem voor auto's, als basis voor een AI-auto-assistent op Microso
 |---|---|---|
 | 1 | Lokale baseline: API met aanbevelingen zonder machine learning | ✅ |
 | 2 | Docker, docker-compose en CI via GitHub Actions | ✅ |
-| 3 | Deployment op Azure + CI/CD | ⏳ |
+| 3 | Deployment op Azure + CI/CD | ✅ |
 | 4 | Personalisatie + AI-agent | ⏳ |
+
+## 🌍 Live
+
+| Wat | URL |
+|---|---|
+| **Website (AutoMatch)** | https://car-recommender-web.yellowground-e7fe8f68.belgiumcentral.azurecontainerapps.io |
+| **API-docs** | https://car-recommender-api.yellowground-e7fe8f68.belgiumcentral.azurecontainerapps.io/docs |
+
+> De apps schalen naar nul als niemand ze gebruikt (kostenbesparing). Het eerste bezoek na een
+> tijdje kan daardoor 10–20 seconden duren (*cold start*).
 
 ---
 
@@ -96,7 +106,8 @@ gepersonaliseerd model zonder de endpoints te wijzigen. De AI-agent komt er dan 
 
 ```
 car-recommender/
-├── .github/workflows/ci.yml    # CI-pipeline (GitHub Actions)
+├── .github/workflows/ci.yml    # CI/CD-pipeline (GitHub Actions)
+├── infra/azure-setup.sh        # eenmalige opzet van de Azure-omgeving
 ├── app/
 │   ├── main.py                 # FastAPI-app en endpoints
 │   ├── config.py               # instellingen (via omgevingsvariabelen)
@@ -105,7 +116,7 @@ car-recommender/
 │   └── recommender/baseline.py # aanbevelingslogica
 ├── frontend/                   # webinterface (eigen container)
 │   ├── Dockerfile              # nginx-image
-│   ├── nginx.conf              # statische files + /api/ → api-container
+│   ├── default.conf.template   # nginx: statische files + /api/ → API (URL via env-variabele)
 │   └── index.html, style.css, app.js
 ├── scripts/prepare_data.py     # ruwe dataset -> compacte dataset
 ├── data/
@@ -121,16 +132,92 @@ car-recommender/
 
 ---
 
-## CI-pipeline (GitHub Actions)
+## CI/CD-pipeline (GitHub Actions)
 
-Bij **elke push** en elke pull request draait `.github/workflows/ci.yml` automatisch:
+`.github/workflows/ci.yml` draait automatisch:
 
-1. **Tests** – Python 3.12 installeren, dependencies installeren, `pytest` draaien.
-2. **Docker build + smoke test** – enkel als de tests slagen: image bouwen, de stack starten met
-   `docker compose up --wait` (wacht op de healthchecks) en controleren of de API (`/health`,
-   `/recommendations/popular`) en de frontend (ook via `/api/health`) antwoorden.
+| Job | Wanneer | Wat |
+|---|---|---|
+| 1. **Tests** | elke push + pull request | Python 3.12, dependencies, `pytest` |
+| 2. **Docker build + smoke test** | als 1 slaagt | stack starten met `docker compose up --wait` en controleren of API en frontend antwoorden |
+| 3. **Images publiceren** | als 2 slaagt, **enkel op `main`** | beide images naar GitHub Container Registry (`ghcr.io`), getagd met de commit-SHA en `latest` |
+| 4. **Deployen naar Azure** | als 3 slaagt | inloggen bij Azure via OIDC, beide Container Apps updaten naar de image van deze commit, en controleren of de publieke URL werkt |
 
-Het resultaat staat in het tabblad **Actions** van de repository (groen vinkje = geslaagd).
+**CI** (1–2) controleert elke wijziging; **CD** (3–4) zet elke push naar `main` automatisch online.
+Het resultaat staat in het tabblad **Actions** (groen vinkje = geslaagd).
+
+---
+
+## ☁️ Deployment op Azure
+
+```
+ GitHub (push naar main)
+   │  GitHub Actions: test → build → publish → deploy
+   │
+   ├──► GitHub Container Registry (ghcr.io)          gratis, publieke images
+   │      car-recommender-api:<sha>
+   │      car-recommender-frontend:<sha>
+   │
+   └──► Azure (abonnement: Azure for Students, regio Belgium Central)
+        └─ Resource group rg-car-recommender
+           └─ Container Apps-omgeving cae-car-recommender
+              ├─ car-recommender-web  (nginx)   ← publieke HTTPS-URL voor gebruikers
+              │      └── /api/*  ──────────┐
+              └─ car-recommender-api (FastAPI) ◄┘   ← publieke HTTPS-URL voor /docs
+```
+
+**Waarom Azure Container Apps?** Het draait gewoon onze Docker-images (dezelfde als lokaal),
+regelt HTTPS en een publieke URL automatisch, en kan **naar nul schalen**.
+
+**Waarom GitHub Container Registry?** Gratis voor publieke images; Azure Container Registry zou
+± €5/maand kosten.
+
+**Inloggen zonder wachtwoord (OIDC).** GitHub Actions krijgt een kortlevend token van GitHub, en
+Azure vertrouwt dat token enkel als het van de `main`-branch van deze repository komt. Er staat dus
+**geen enkel wachtwoord of secret** in GitHub; enkel drie ID's als repository variables
+(`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`). De app-registratie heeft enkel
+de rol *Contributor* op deze ene resource group (least privilege).
+
+**Configuratie per omgeving.** De frontend-image is overal dezelfde; enkel de omgevingsvariabelen
+verschillen:
+
+| Variabele | Lokaal (compose) | Azure |
+|---|---|---|
+| `API_UPSTREAM` | `http://api:8000` | `https://car-recommender-api.<…>.azurecontainerapps.io` |
+| `API_DOCS_URL` | `http://localhost:8000/docs` | `https://car-recommender-api.<…>/docs` |
+
+### Kostenbeheer
+
+| Maatregel | Effect |
+|---|---|
+| **Azure for Students** ($100 tegoed, geen kredietkaart) | Als het tegoed op is, stopt alles: nooit een onverwachte factuur |
+| **Scale to zero** (`min-replicas 0`) | Geen gebruikers = geen draaiende containers = geen kosten |
+| **Gratis maandelijks tegoed Container Apps** (180.000 vCPU-seconden, 360.000 GiB-seconden, 2 miljoen requests) | Een studentenproject blijft daar ruim onder |
+| **Kleine containers** (API 0,5 vCPU / 1 GiB, web 0,25 vCPU / 0,5 GiB) en `max-replicas 1` | Kosten kunnen niet ontploffen bij veel verkeer |
+| **Geen Log Analytics** (`--logs-destination none`) | Geen kosten voor log-opslag |
+| **GitHub Container Registry** i.p.v. Azure Container Registry | ± €5/maand bespaard |
+| **Budget van €5/maand** met e-mailalerts op 50 %, 80 % en verwachte 100 % | Waarschuwing voordat er iets misloopt |
+
+Verwachte kosten: **€0 per maand** binnen het gratis tegoed.
+
+### Azure-omgeving opnieuw opzetten
+
+Eenmalig, met de [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) (Git Bash):
+
+```bash
+az login
+ALERT_EMAIL=jij@student.thomasmore.be bash infra/azure-setup.sh
+```
+
+Het script maakt de resource group, de Container Apps-omgeving, beide apps, de OIDC-koppeling met
+GitHub en het budget aan, en toont op het einde de drie waarden om als repository variables in
+GitHub te zetten (Settings → Secrets and variables → Actions → Variables).
+
+Alles verwijderen (stopt alle kosten):
+
+```bash
+az group delete -n rg-car-recommender
+```
 
 ---
 
