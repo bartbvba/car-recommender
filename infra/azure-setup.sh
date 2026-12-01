@@ -68,13 +68,23 @@ if [ -z "$CLIENT_ID" ]; then
 fi
 az ad sp show --id "$CLIENT_ID" -o none 2>/dev/null || az ad sp create --id "$CLIENT_ID" -o none
 
-# GitHub mag enkel inloggen vanuit de main-branch van deze repository
-az ad app federated-credential create --id "$CLIENT_ID" --parameters "{
-  \"name\": \"github-main\",
-  \"issuer\": \"https://token.actions.githubusercontent.com\",
-  \"subject\": \"repo:$GITHUB_REPO:ref:refs/heads/main\",
-  \"audiences\": [\"api://AzureADTokenExchange\"]
-}" -o none 2>/dev/null || echo "    (federated credential bestond al)"
+# GitHub mag enkel inloggen vanuit de main-branch van deze repository.
+# GitHub stuurt het subject soms met ID's erbij (repo:eigenaar@ID/repo@ID:...), dus we
+# registreren beide vormen.
+IDS="$(curl -s "https://api.github.com/repos/$GITHUB_REPO" | python -c "import sys,json;d=json.load(sys.stdin);print(d['owner']['id'], d['id'])")"
+OWNER_ID="${IDS% *}"; REPO_ID="${IDS#* }"
+SUBJECTS=(
+  "github-main|repo:$GITHUB_REPO:ref:refs/heads/main"
+  "github-main-ids|repo:$OWNER@$OWNER_ID/${GITHUB_REPO#*/}@$REPO_ID:ref:refs/heads/main"
+)
+for entry in "${SUBJECTS[@]}"; do
+  az ad app federated-credential create --id "$CLIENT_ID" --parameters "{
+    \"name\": \"${entry%%|*}\",
+    \"issuer\": \"https://token.actions.githubusercontent.com\",
+    \"subject\": \"${entry#*|}\",
+    \"audiences\": [\"api://AzureADTokenExchange\"]
+  }" -o none 2>/dev/null || echo "    (federated credential ${entry%%|*} bestond al)"
+done
 
 # Minimale rechten: enkel Contributor op deze ene resource group
 az role assignment create --assignee "$CLIENT_ID" --role Contributor \
