@@ -1,6 +1,12 @@
 FROM nginx:1.27-alpine
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Standaardwaarden voor lokaal gebruik (docker compose); in Azure overschreven.
+ENV API_UPSTREAM=http://api:8000 \
+    API_DOCS_URL=http://localhost:8000/docs
+
+# Bestanden in /etc/nginx/templates/ worden bij het starten ingevuld met de
+# omgevingsvariabelen en als /etc/nginx/conf.d/default.conf weggeschreven.
+COPY default.conf.template /etc/nginx/templates/default.conf.template
 COPY index.html style.css app.js /usr/share/nginx/html/
 
 EXPOSE 80

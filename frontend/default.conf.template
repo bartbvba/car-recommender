@@ -1,0 +1,33 @@
+# Sjabloon: bij het starten van de container vult nginx ${API_UPSTREAM} en ${API_DOCS_URL}
+# in met de omgevingsvariabelen. Zo werkt dezelfde image lokaal én in Azure.
+#   lokaal (docker compose): API_UPSTREAM=http://api:8000
+#   Azure Container Apps:    API_UPSTREAM=https://<api-app>.<regio>.azurecontainerapps.io
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Statische frontend (HTML/CSS/JS)
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Kleine configuratie voor de browser (link naar de API-docs)
+    location = /config.js {
+        default_type application/javascript;
+        add_header Cache-Control "no-store";
+        return 200 "window.APP_CONFIG = { docsUrl: '${API_DOCS_URL}' };";
+    }
+
+    # Alles onder /api/ doorsturen naar de API.
+    # Zo praat de browser maar met één adres en is CORS niet nodig.
+    location /api/ {
+        proxy_pass ${API_UPSTREAM}/;
+        proxy_set_header Host $proxy_host;        # Azure routeert op de hostnaam van de API
+        proxy_ssl_server_name on;                 # nodig voor HTTPS naar de API in Azure
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}

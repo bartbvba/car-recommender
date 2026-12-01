@@ -25,6 +25,9 @@ async function api(path) {
 
 // ---------- Opstarten ----------
 async function init() {
+  // Link naar de API-docs komt uit /config.js (lokaal localhost:8000, in Azure de publieke URL)
+  if (window.APP_CONFIG?.docsUrl) $("#docs-link").href = window.APP_CONFIG.docsUrl;
+
   try {
     const health = await api("/health");
     setStatus("ok", `${num.format(health.cars_loaded)} auto's`);

@@ -1,11 +1,24 @@
-name: CI
+name: CI/CD
 
-# Bij elke push (op elke branch) en bij elke pull request
+# CI:  bij elke push en pull request -> testen + bouwen + smoke test
+# CD:  enkel bij een push naar main   -> images publiceren + deployen naar Azure
 on:
   push:
   pull_request:
+  workflow_dispatch: # handmatig starten via het tabblad Actions
+
+permissions:
+  contents: read
+
+env:
+  API_IMAGE: ghcr.io/${{ github.repository_owner }}/car-recommender-api
+  FRONTEND_IMAGE: ghcr.io/${{ github.repository_owner }}/car-recommender-frontend
+  RESOURCE_GROUP: rg-car-recommender
+  API_APP: car-recommender-api
+  FRONTEND_APP: car-recommender-web
 
 jobs:
+  # ---------------------------------------------------------------- CI
   test:
     name: Tests
     runs-on: ubuntu-latest
@@ -50,3 +63,78 @@ jobs:
       - name: Stack afbreken
         if: always()
         run: docker compose down
+
+  # ---------------------------------------------------------------- CD
+  publish:
+    name: Images publiceren (GHCR)
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write # nodig om naar GitHub Container Registry te pushen
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inloggen bij GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }} # automatisch door GitHub, geen eigen secret nodig
+
+      - name: API-image bouwen en pushen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.API_IMAGE }}:${{ github.sha }}
+            ${{ env.API_IMAGE }}:latest
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+
+      - name: Frontend-image bouwen en pushen
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          tags: |
+            ${{ env.FRONTEND_IMAGE }}:${{ github.sha }}
+            ${{ env.FRONTEND_IMAGE }}:latest
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+
+  deploy:
+    name: Deployen naar Azure Container Apps
+    runs-on: ubuntu-latest
+    needs: publish
+    # Wordt overgeslagen zolang de Azure-koppeling nog niet ingesteld is (repository variables).
+    if: vars.AZURE_CLIENT_ID != ''
+    permissions:
+      contents: read
+      id-token: write # OIDC: inloggen bij Azure zonder wachtwoord in GitHub
+    steps:
+      - name: Inloggen bij Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Nieuwe images uitrollen
+        run: |
+          az extension add --name containerapp --upgrade --only-show-errors
+          # Elke deploy gebruikt de image van exact deze commit (tag = commit-SHA)
+          az containerapp update -n "$API_APP" -g "$RESOURCE_GROUP" \
+            --image "$API_IMAGE:${{ github.sha }}" --only-show-errors -o none
+          az containerapp update -n "$FRONTEND_APP" -g "$RESOURCE_GROUP" \
+            --image "$FRONTEND_IMAGE:${{ github.sha }}" --only-show-errors -o none
+
+      - name: Controleren of de publieke URL werkt
+        run: |
+          URL="https://$(az containerapp show -n "$FRONTEND_APP" -g "$RESOURCE_GROUP" \
+            --query properties.configuration.ingress.fqdn -o tsv)"
+          echo "Publieke URL: $URL"
+          # retries: de apps schalen naar 0 en hebben even nodig om op te starten
+          curl --fail --silent --retry 10 --retry-delay 10 --retry-all-errors "$URL/api/health"
+          curl --fail --silent "$URL/" | grep -q "AutoMatch"
+          echo "### 🚀 Gedeployed naar $URL" >> "$GITHUB_STEP_SUMMARY"
