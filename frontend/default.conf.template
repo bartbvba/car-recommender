@@ -25,6 +25,8 @@ server {
     # Zo praat de browser maar met één adres en is CORS niet nodig.
     location /api/ {
         proxy_pass ${API_UPSTREAM}/;
+        proxy_http_version 1.1;                   # Azure weigert HTTP/1.0 (nginx-standaard) met "426 Upgrade Required"
+        proxy_set_header Connection "";
         proxy_set_header Host $proxy_host;        # Azure routeert op de hostnaam van de API
         proxy_ssl_server_name on;                 # nodig voor HTTPS naar de API in Azure
         proxy_set_header X-Real-IP $remote_addr;
