@@ -4,9 +4,19 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 
 from app import config
+from app.agent.assistant import run_agent
 from app.data.loader import load_cars
 from app.recommender.baseline import BaselineRecommender
-from app.schemas import Car, RecommendationResponse
+from app.recommender.personalized import PersonalizedRecommender, Preferences
+from app.schemas import (
+    Car,
+    ChatRequest,
+    ChatResponse,
+    PersonalizedCar,
+    PersonalizedRequest,
+    PersonalizedResponse,
+    RecommendationResponse,
+)
 
 
 @asynccontextmanager
@@ -18,14 +28,29 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Car Recommender API",
-    description="Baseline-aanbevelingen voor auto's (milestone 1).",
-    version="0.1.0",
+    description="Baseline- en gepersonaliseerde aanbevelingen voor auto's, met een AI-autoassistent.",
+    version="0.4.0",
     lifespan=lifespan,
 )
 
 
 def get_recommender(request: Request) -> BaselineRecommender:
     return request.app.state.recommender
+
+
+def get_llm():
+    """Azure OpenAI-client, of None als de agent niet geconfigureerd is."""
+    if not (config.AZURE_OPENAI_ENDPOINT and config.AZURE_OPENAI_API_KEY):
+        return None
+    from openai import AzureOpenAI
+
+    return AzureOpenAI(
+        azure_endpoint=config.AZURE_OPENAI_ENDPOINT,
+        api_key=config.AZURE_OPENAI_API_KEY,
+        api_version=config.AZURE_OPENAI_API_VERSION,
+        timeout=30,
+        max_retries=1,
+    )
 
 
 Limit = Query(config.DEFAULT_LIMIT, ge=1, le=config.MAX_LIMIT, description="Aantal aanbevelingen")
@@ -38,7 +63,8 @@ def root():
 
 @app.get("/health", tags=["info"])
 def health(rec: BaselineRecommender = Depends(get_recommender)):
-    return {"status": "ok", "cars_loaded": len(rec.cars)}
+    agent = bool(config.AZURE_OPENAI_ENDPOINT and config.AZURE_OPENAI_API_KEY)
+    return {"status": "ok", "cars_loaded": len(rec.cars), "agent_enabled": agent}
 
 
 @app.get("/filters", tags=["info"])
@@ -91,3 +117,33 @@ def recommend_similar(
     except KeyError:
         raise HTTPException(status_code=404, detail=f"Auto {vehicle_id} niet gevonden")
     return RecommendationResponse.from_frame("similar", df)
+
+
+# ---------- Milestone 4 ----------
+
+@app.post("/recommendations/personalized", response_model=PersonalizedResponse, tags=["recommendations"])
+def recommend_personalized(body: PersonalizedRequest, rec: BaselineRecommender = Depends(get_recommender)):
+    """Aanbevelingen op maat: op basis van je favorieten (`liked`) en voorkeuren.
+
+    Zonder favorieten en voorkeuren is het resultaat gelijk aan de baseline (populariteit)."""
+    prefs = Preferences(**body.preferences.model_dump())
+    df, profile = PersonalizedRecommender(rec).recommend(body.liked, prefs, body.limit)
+    items = [PersonalizedCar.from_row(row) for _, row in df.iterrows()]
+    return PersonalizedResponse(profile=profile.summary(), count=len(items), items=items)
+
+
+@app.post("/agent/chat", response_model=ChatResponse, tags=["agent"])
+def agent_chat(body: ChatRequest, rec: BaselineRecommender = Depends(get_recommender), llm=Depends(get_llm)):
+    """Chat met de AI-autoassistent. Hij zoekt, verfijnt, vergelijkt en berekent kosten met tools."""
+    if llm is None:
+        raise HTTPException(status_code=503, detail="AI-agent is niet geconfigureerd (Azure OpenAI ontbreekt)")
+    try:
+        result = run_agent(llm, config.AZURE_OPENAI_DEPLOYMENT, rec,
+                           [m.model_dump() for m in body.messages], body.liked)
+    except Exception as exc:  # fout bij Azure OpenAI: netjes melden in plaats van een 500
+        raise HTTPException(status_code=502, detail=f"AI-agent gaf een fout: {type(exc).__name__}")
+    return ChatResponse(
+        reply=result["reply"],
+        cars=[Car.from_row(row) for row in result["cars"]],
+        tools_used=result["tools_used"],
+    )

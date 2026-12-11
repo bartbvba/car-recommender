@@ -26,7 +26,7 @@
     </nav>
 
     <div class="hero-content">
-      <p class="eyebrow">Car Recommender · baseline</p>
+      <p class="eyebrow">Car Recommender · persoonlijk advies</p>
       <h1>Vind de auto die <span class="accent">bij jou past</span>.</h1>
       <p class="lead" id="lead">De populairste wagens uit duizenden advertenties, gefilterd op wat jij zoekt.</p>
     </div>
@@ -81,6 +81,27 @@
       <div id="similar-grid" class="grid"></div>
     </section>
 
+    <section id="compare-section" class="section section--compare">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Milestone 4 · personalisatie</p>
+          <h2>Baseline vs. voor jou</h2>
+          <p class="muted" id="profile-text">Klik op ♡ bij auto's die je leuk vindt: rechts verandert de lijst mee.</p>
+        </div>
+        <button class="btn btn--ghost" id="likes-clear" type="button" hidden>Favorieten wissen</button>
+      </div>
+      <div class="compare">
+        <div class="compare-col">
+          <h3>Baseline <span class="muted">· populairst</span></h3>
+          <ol id="compare-baseline" class="mini-list"></ol>
+        </div>
+        <div class="compare-col compare-col--personal">
+          <h3>Voor jou <span class="muted" id="likes-count">· 0 favorieten</span></h3>
+          <ol id="compare-personal" class="mini-list"></ol>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="section-head">
         <div>
@@ -96,15 +117,31 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span><strong>AutoMatch</strong> · Cloud &amp; Ops-project · Thomas More</span>
-      <span class="muted">Frontend (nginx) → API (FastAPI) → baseline-recommender</span>
+      <span class="muted">Frontend (nginx) → API (FastAPI) → recommender + AI-agent (Azure OpenAI)</span>
     </div>
   </footer>
+
+  <button id="chat-toggle" class="chat-toggle" type="button" hidden>💬 Vraag het de assistent</button>
+  <aside id="chat" class="chat" hidden>
+    <div class="chat-head">
+      <div><strong>AutoMatch-assistent</strong><span class="muted">AI · Azure OpenAI</span></div>
+      <button class="btn btn--ghost btn--small" id="chat-close" type="button">✕</button>
+    </div>
+    <div id="chat-log" class="chat-log">
+      <div class="msg msg--bot">Hoi! Vertel me wat je zoekt, bv. <em>"een zuinige gezinswagen onder €20.000"</em>. Ik hou ook rekening met je ♥ favorieten, kan auto's vergelijken en kosten per jaar berekenen.</div>
+    </div>
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <input name="q" placeholder="Typ je vraag…" maxlength="500" required>
+      <button class="btn btn--primary btn--small" type="submit">Stuur</button>
+    </form>
+  </aside>
 
   <template id="card-template">
     <article class="card">
       <div class="card-visual">
         <span class="badge badge--fuel"></span>
         <span class="badge badge--grade" title="Staat van de auto"></span>
+        <button class="like-btn" type="button" aria-label="Favoriet" title="Favoriet">♡</button>
         <svg class="car" viewBox="0 0 220 90" aria-hidden="true">
           <path class="car-body" d="M14 62c0-8 4-13 12-15l30-6 22-17c5-4 10-6 17-6h46c7 0 12 2 17 6l22 17 16 4c6 2 10 7 10 13v6c0 3-2 5-5 5H19c-3 0-5-2-5-5z"/>
           <path class="car-window" d="M84 28c4-3 8-5 13-5h20v20H64zM124 23h20c5 0 9 2 13 5l17 15h-50z"/>

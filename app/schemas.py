@@ -1,7 +1,8 @@
 import math
+from typing import Literal
 
 import pandas as pd
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Car(BaseModel):
@@ -47,3 +48,46 @@ class RecommendationResponse(BaseModel):
     def from_frame(cls, strategy: str, df: pd.DataFrame) -> "RecommendationResponse":
         items = [Car.from_row(row) for _, row in df.iterrows()]
         return cls(strategy=strategy, count=len(items), items=items)
+
+
+# ---------- Milestone 4: personalisatie en AI-agent ----------
+
+class PersonalizedCar(Car):
+    match_score: float
+    personal_score: float
+
+
+class PreferencesIn(BaseModel):
+    body_type: str | None = None
+    fuel_type: str | None = None
+    make: str | None = None
+    max_price: float | None = Field(None, gt=0)
+
+
+class PersonalizedRequest(BaseModel):
+    liked: list[str] = Field(default_factory=list, max_length=100, description="vehicle_id's van de favorieten")
+    preferences: PreferencesIn = Field(default_factory=PreferencesIn)
+    limit: int = Field(10, ge=1, le=50)
+
+
+class PersonalizedResponse(BaseModel):
+    strategy: str = "personalized"
+    profile: dict
+    count: int
+    items: list[PersonalizedCar]
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=2000)
+
+
+class ChatRequest(BaseModel):
+    messages: list[ChatMessage] = Field(min_length=1, max_length=30)
+    liked: list[str] = Field(default_factory=list, max_length=100)
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    cars: list[Car]
+    tools_used: list[str]

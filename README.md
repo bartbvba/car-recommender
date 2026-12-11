@@ -9,7 +9,7 @@ Aanbevelingssysteem voor auto's, als basis voor een AI-auto-assistent op Microso
 | 1 | Lokale baseline: API met aanbevelingen zonder machine learning | ✅ |
 | 2 | Docker, docker-compose en CI via GitHub Actions | ✅ |
 | 3 | Deployment op Azure + CI/CD | ✅ |
-| 4 | Personalisatie + AI-agent | ⏳ |
+| 4 | Personalisatie + AI-agent (Azure OpenAI) | ✅ |
 
 ## 🌍 Live
 
@@ -77,7 +77,8 @@ In `.env.example` staan alle variabelen, zonder echte waarden.
  │  HTML/CSS/JS  ──  /api/*  ──┐                          │
  │                             ▼                          │
  │  api  (FastAPI + uvicorn, poort 8000)                  │  ← http://localhost:8000/docs
- │  data → recommender → endpoints                        │
+ │  data → recommender (baseline + persoonlijk) → endpoints│
+ │  AI-agent ──tools──► recommender      ──► Azure OpenAI  │
  ├────────────────────────────────────────────────────────┤
  │  prepare  (eenmalige job, op aanvraag)                 │
  │  ruwe CSV (222 MB) → cars_clean.csv.gz (5 MB)          │
@@ -94,13 +95,13 @@ De engine is opgesplitst in logische componenten:
 | **Webinterface** | `frontend/` | Statische site (nginx) + doorsturen van `/api/` naar de API |
 | **Data-voorbereiding** | `scripts/prepare_data.py` | Ruwe dataset opkuisen en verkleinen (eenmalig) |
 | **Data-laag** | `app/data/loader.py` | Dataset inladen; enige plek die weet waar de data staat |
-| **Recommender** | `app/recommender/baseline.py` | Aanbevelingslogica, los van HTTP |
+| **Recommender** | `app/recommender/baseline.py`, `personalized.py` | Aanbevelingslogica (baseline en persoonlijk), los van HTTP |
+| **AI-agent** | `app/agent/assistant.py`, `tools.py` | Autoassistent met Azure OpenAI en function calling |
 | **API** | `app/main.py`, `app/schemas.py` | Endpoints en response-formaat |
 | **Configuratie** | `app/config.py`, `.env` | Instellingen via omgevingsvariabelen |
 
-Doordat de recommender niets van de API weet, kan de baseline in milestone 4 vervangen worden door een
-gepersonaliseerd model zonder de endpoints te wijzigen. De AI-agent komt er dan bij als extra service in
-`docker-compose.yml`.
+Doordat de recommender niets van de API weet, kon in milestone 4 een gepersonaliseerde recommender
+naast de baseline gezet worden, zonder de bestaande endpoints te wijzigen.
 
 ### Projectstructuur
 
@@ -113,7 +114,12 @@ car-recommender/
 │   ├── config.py               # instellingen (via omgevingsvariabelen)
 │   ├── schemas.py              # response-modellen (Pydantic)
 │   ├── data/loader.py          # data inladen
-│   └── recommender/baseline.py # aanbevelingslogica
+│   ├── recommender/
+│   │   ├── baseline.py         # populariteit (milestone 1)
+│   │   └── personalized.py     # persoonlijke aanbevelingen (milestone 4)
+│   └── agent/
+│       ├── assistant.py        # AI-agent: gesprek + tool-loop met Azure OpenAI
+│       └── tools.py            # tools die de agent mag gebruiken
 ├── frontend/                   # webinterface (eigen container)
 │   ├── Dockerfile              # nginx-image
 │   ├── default.conf.template   # nginx: statische files + /api/ → API (URL via env-variabele)
@@ -198,7 +204,9 @@ verschillen:
 | **GitHub Container Registry** i.p.v. Azure Container Registry | ± €5/maand bespaard |
 | **Budget van €5/maand** met e-mailalerts op 50 %, 80 % en verwachte 100 % | Waarschuwing voordat er iets misloopt |
 
-Verwachte kosten: **€0 per maand** binnen het gratis tegoed.
+| **Azure OpenAI** `gpt-4.1-mini` (pay-per-use, Poland Central) | ± €0,001 per vraag; geen vaste kost |
+
+Verwachte kosten: **€0 per maand** voor de apps, plus enkele centen voor de AI-agent.
 
 ### Azure-omgeving opnieuw opzetten
 
@@ -230,6 +238,8 @@ az group delete -n rg-car-recommender
 | GET | `/cars/{vehicle_id}` | Details van één auto |
 | GET | `/recommendations/popular` | Populairste auto's, optioneel gefilterd |
 | GET | `/recommendations/similar/{vehicle_id}` | Populaire auto's uit dezelfde categorie als een gekozen auto |
+| POST | `/recommendations/personalized` | Aanbevelingen op maat (favorieten + voorkeuren) |
+| POST | `/agent/chat` | Chat met de AI-autoassistent |
 
 Voorbeelden:
 
@@ -240,6 +250,49 @@ GET /recommendations/similar/V00000001?limit=5
 
 Parameters van `/recommendations/popular`: `limit` (1–50), `body_type`, `fuel_type`, `price_segment`,
 `make`, `country`, `max_price`, `only_available` (standaard `true`), `diverse` (standaard `true`).
+
+## Personalisatie (milestone 4)
+
+Op de website duid je met ♡ auto's aan die je leuk vindt. Die favorieten worden in je browser bewaard
+(localStorage), dus elke bezoeker heeft een eigen profiel zonder account.
+
+**Profiel:** uit je favorieten halen we je favoriete carrosserie, brandstof en merk, en je typische
+prijs en vermogen (mediaan). Expliciete voorkeuren (filters of wat je aan de agent vraagt) wegen zwaarder.
+
+**Match-score (0–1)** voor elke beschikbare auto:
+carrosserie 30 % · brandstof 25 % · prijs 25 % · vermogen 10 % · merk 10 %.
+Prijs en vermogen tellen vol bij dezelfde waarde en ± 25 % bij dubbel of half zoveel.
+
+**Eindscore** = 75 % match + 25 % populariteit. Je favorieten (en hetzelfde model) worden niet opnieuw
+aangeraden. Zonder favorieten of voorkeuren is het resultaat exact de baseline.
+
+```
+POST /recommendations/personalized
+{ "liked": ["V00000001"], "preferences": { "max_price": 30000 }, "limit": 5 }
+```
+
+**Baseline vs. persoonlijk:** het blok *Baseline vs. voor jou* op de website toont beide lijsten naast
+elkaar, met dezelfde filters. Het enige verschil zijn je favorieten.
+
+## AI-autoassistent (milestone 4)
+
+Een agent op **Azure OpenAI** (`gpt-4.1-mini`) met *function calling*:
+
+1. je vraag gaat samen met een lijst tools naar het taalmodel;
+2. het model kiest zelf welke tool het nodig heeft;
+3. de API voert de tool uit op de eigen dataset en geeft het resultaat terug;
+4. dat herhaalt zich (max. 5 keer) tot het model antwoordt.
+
+| Tool | Wat |
+|---|---|
+| `personal_recommendations` | Persoonlijke aanbevelingen; de agent verfijnt ze met wat je in het gesprek vraagt (budget, brandstof...) |
+| `search_cars` | Populairste auto's met filters |
+| `compare_cars` | 2 tot 4 auto's naast elkaar |
+| `yearly_costs` | Brandstof- of laadkosten + onderhoud per jaar |
+
+Omdat alle auto's en cijfers uit de tools komen, verzint het model geen auto's of prijzen.
+De sleutel staat lokaal in `.env` en in Azure als *secret* van de Container App, nooit in de code.
+Zonder sleutel werkt de rest van de app gewoon; de chatknop verdwijnt dan.
 
 ## Hoe werkt de baseline?
 

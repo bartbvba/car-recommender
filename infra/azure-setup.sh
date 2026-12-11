@@ -21,6 +21,8 @@ API_APP="car-recommender-api"
 WEB_APP="car-recommender-web"
 SP_NAME="github-car-recommender"
 BUDGET_EUR="${BUDGET_EUR:-5}"
+OPENAI_NAME="${OPENAI_NAME:-oai-car-recommender-rb}" # moet wereldwijd uniek zijn
+OPENAI_LOCATION="polandcentral"                     # dichtstbijzijnde toegelaten regio met gpt-4.1-mini
 ALERT_EMAIL="${ALERT_EMAIL:-}"
 
 SUB_ID="$(az account show --query id -o tsv)"
@@ -59,6 +61,24 @@ az containerapp create -n "$WEB_APP" -g "$RG" --environment "$ENVIRONMENT" \
   --env-vars "API_UPSTREAM=https://$API_FQDN" "API_DOCS_URL=https://$API_FQDN/docs" -o none
 
 WEB_FQDN="$(az containerapp show -n "$WEB_APP" -g "$RG" --query properties.configuration.ingress.fqdn -o tsv)"
+
+# ---------- 3b. AI-agent: Azure OpenAI (milestone 4) ----------
+# Pay-per-use: enkel kosten per vraag, geen vaste kost.
+echo "==> Azure OpenAI $OPENAI_NAME ($OPENAI_LOCATION) met gpt-4.1-mini"
+az provider register --namespace Microsoft.CognitiveServices --wait
+az cognitiveservices account create -n "$OPENAI_NAME" -g "$RG" -l "$OPENAI_LOCATION" \
+  --kind OpenAI --sku S0 --custom-domain "$OPENAI_NAME" --yes -o none
+az cognitiveservices account deployment create -n "$OPENAI_NAME" -g "$RG" \
+  --deployment-name gpt-4.1-mini --model-name gpt-4.1-mini --model-version 2025-04-14 \
+  --model-format OpenAI --sku-name GlobalStandard --sku-capacity 20 -o none
+
+# De sleutel gaat als secret naar de API-app: nooit in de code of in GitHub.
+OPENAI_KEY="$(az cognitiveservices account keys list -n "$OPENAI_NAME" -g "$RG" --query key1 -o tsv)"
+az containerapp secret set -n "$API_APP" -g "$RG" --secrets "azure-openai-key=$OPENAI_KEY" -o none
+az containerapp update -n "$API_APP" -g "$RG" -o none --set-env-vars \
+  "AZURE_OPENAI_ENDPOINT=https://$OPENAI_NAME.openai.azure.com/" \
+  "AZURE_OPENAI_DEPLOYMENT=gpt-4.1-mini" \
+  "AZURE_OPENAI_API_KEY=secretref:azure-openai-key"
 
 # ---------- 4. Koppeling met GitHub Actions (OIDC, zonder wachtwoord) ----------
 echo "==> App-registratie $SP_NAME voor GitHub Actions"

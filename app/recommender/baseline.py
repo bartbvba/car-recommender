@@ -46,7 +46,7 @@ class BaselineRecommender:
         only_available: bool = True,
         diverse: bool = True,
     ) -> pd.DataFrame:
-        df = self._candidates(only_available)
+        df = self.candidates(only_available)
         for col, value in {
             "body_type": body_type,
             "fuel_type": fuel_type,
@@ -68,7 +68,7 @@ class BaselineRecommender:
         diverse: bool = True,
     ) -> pd.DataFrame:
         seed = self.get_car(vehicle_id)
-        df = self._candidates(only_available)
+        df = self.candidates(only_available)
         df = df[
             (df["body_type"] == seed["body_type"])
             & (df["price_segment"] == seed["price_segment"])
@@ -85,7 +85,7 @@ class BaselineRecommender:
         cols = ["make", "body_type", "fuel_type", "price_segment", "country"]
         return {col: sorted(self.cars[col].dropna().unique().tolist()) for col in cols}
 
-    def _candidates(self, only_available: bool) -> pd.DataFrame:
+    def candidates(self, only_available: bool) -> pd.DataFrame:
         if only_available:
             return self.cars[self.cars["listing_status"].isin(AVAILABLE_STATUSES)]
         return self.cars

@@ -245,3 +245,69 @@ body {
   .hero-content { margin-top: 20px; }
   .section-head { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Milestone 4: favorieten ---------- */
+.like-btn {
+  position: absolute; right: 12px; bottom: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: #fff; color: var(--muted); font-size: 1.15rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1); transition: transform .15s ease, color .15s ease;
+}
+.like-btn:hover { transform: scale(1.1); color: #e0435c; }
+.like-btn.is-liked { color: #e0435c; }
+.like-btn--mini { position: static; width: 32px; height: 32px; flex-shrink: 0; box-shadow: inset 0 0 0 1.5px var(--line); }
+
+/* ---------- Baseline vs. voor jou ---------- */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.compare-col { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+.compare-col h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.compare-col h3 .muted { font-weight: 500; font-size: .9rem; }
+.compare-col--personal { box-shadow: var(--shadow), inset 0 0 0 2px var(--orange); }
+.mini-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mini {
+  --fuel: var(--fuel-petrol);
+  display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line);
+}
+.mini:first-child { border-top: 0; }
+.mini[data-fuel="Diesel"] { --fuel: var(--fuel-diesel); }
+.mini[data-fuel="Hybrid"] { --fuel: var(--fuel-hybrid); }
+.mini[data-fuel="Electric"] { --fuel: var(--fuel-electric); }
+.mini[data-fuel="Plug-in Hybrid"] { --fuel: var(--fuel-plugin); }
+.mini-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--fuel); flex-shrink: 0; }
+.mini-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.mini-main strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-main .muted, .mini-side .muted { font-size: .8rem; }
+.mini-side { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+
+/* ---------- AI-assistent ---------- */
+.chat-toggle {
+  position: fixed; right: 20px; bottom: 20px; z-index: 20; border: 0; cursor: pointer;
+  padding: 14px 20px; border-radius: 999px; font: inherit; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--orange), var(--orange-2)); box-shadow: 0 10px 26px rgba(229, 115, 58, .45);
+}
+.chat-toggle[hidden], .chat[hidden] { display: none; }
+.chat {
+  position: fixed; right: 20px; bottom: 20px; z-index: 20; width: min(400px, calc(100vw - 32px)); height: min(600px, calc(100vh - 40px));
+  display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(20, 24, 60, .3); overflow: hidden;
+}
+.chat-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--navy); color: #fff; }
+.chat-head div { display: flex; flex-direction: column; }
+.chat-head .muted { color: rgba(255,255,255,.65); font-size: .8rem; }
+.chat-head .btn--ghost { color: #fff; }
+.chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+.msg { max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: .92rem; line-height: 1.45; }
+.msg--bot { align-self: flex-start; background: var(--surface); box-shadow: var(--shadow); }
+.msg--user { align-self: flex-end; background: var(--navy); color: #fff; }
+.msg--typing { color: var(--muted); font-style: italic; }
+.msg .mini-list--chat { margin-top: 8px; }
+.msg .mini { padding: 8px 0; gap: 8px; }
+.msg-tools { display: block; margin-top: 6px; color: var(--muted); font-size: .75rem; }
+.chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+.chat-form input {
+  flex: 1; min-width: 0; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit;
+}
+.chat-form input:focus { outline: none; border-color: var(--orange); }
+
+@media (max-width: 760px) {
+  .compare { grid-template-columns: 1fr; }
+}
