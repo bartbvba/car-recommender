@@ -294,6 +294,13 @@ Omdat alle auto's en cijfers uit de tools komen, verzint het model geen auto's o
 De sleutel staat lokaal in `.env` en in Azure als *secret* van de Container App, nooit in de code.
 Zonder sleutel werkt de rest van de app gewoon; de chatknop verdwijnt dan.
 
+## Foto's
+
+De dataset bevat geen foto's. `scripts/fetch_car_images.py` zoekt daarom per model (129 modellen) de
+hoofdfoto van het Wikipedia-artikel op en bewaart de links in `frontend/car-images.json`. De foto's
+komen van **Wikimedia Commons** (vrije licenties); op elke kaart staat een link naar de bron. Het is een
+foto van het model, niet van de exacte auto uit de advertentie.
+
 ## Hoe werkt de baseline?
 
 **Populariteitsscore (0–1):** het gemiddelde van vier genormaliseerde signalen uit de dataset:

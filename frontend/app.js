@@ -47,8 +47,24 @@ function updateLikeButton(btn) {
   btn.textContent = on ? "♥" : "♡";
 }
 
+// ---------- Foto's ----------
+// Per model een foto van Wikimedia Commons (vrije licentie), gezocht met scripts/fetch_car_images.py
+let photos = {};
+const photoFor = (car) => photos[`${car.make} ${car.model}`];
+const creditUrl = (file) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`;
+
+function setPhoto(img, car) {
+  const photo = photoFor(car);
+  if (!photo) { img.closest("figure, .mini-photo")?.classList.add("no-photo"); return null; }
+  img.src = photo.src;
+  img.alt = `${car.make} ${car.model}`;
+  img.addEventListener("error", () => img.closest("figure, .mini-photo")?.classList.add("no-photo"), { once: true });
+  return photo;
+}
+
 // ---------- Opstarten ----------
 async function init() {
+  try { photos = await (await fetch("car-images.json")).json(); } catch { /* zonder foto's */ }
   // Link naar de API-docs komt uit /config.js (lokaal localhost:8000, in Azure de publieke URL)
   if (window.APP_CONFIG?.docsUrl) $("#docs-link").href = window.APP_CONFIG.docsUrl;
 
@@ -153,7 +169,7 @@ function miniItem(car, scoreField = "match_score") {
   const score = car[scoreField];
   const scoreLabel = scoreField === "match_score" ? "match" : "interesse";
   li.innerHTML = `
-    <span class="mini-dot"></span>
+    <span class="mini-photo"><img alt="" loading="lazy" referrerpolicy="no-referrer"></span>
     <div class="mini-main">
       <strong>${escapeHtml(car.make)} ${escapeHtml(car.model)}</strong>
       <span class="muted">${car.model_year ?? ""} · ${label("fuel_type", car.fuel_type)} · ${label("body_type", car.body_type)}</span>
@@ -163,6 +179,7 @@ function miniItem(car, scoreField = "match_score") {
       ${score != null ? `<span class="muted">${Math.round(score * 100)}% ${scoreLabel}</span>` : ""}
     </div>
     <button class="like-btn like-btn--mini" type="button" data-like="${escapeHtml(car.vehicle_id)}" aria-label="Favoriet"></button>`;
+  setPhoto(li.querySelector(".mini-photo img"), car);
   const btn = li.querySelector(".like-btn");
   updateLikeButton(btn);
   btn.addEventListener("click", () => toggleLike(car.vehicle_id));
@@ -220,6 +237,10 @@ function buildCard(car, index) {
   const node = $("#card-template").content.firstElementChild.cloneNode(true);
   node.dataset.fuel = car.fuel_type;
   node.style.animationDelay = `${Math.min(index, 12) * 40}ms`;
+
+  const photo = setPhoto(node.querySelector(".card-photo img"), car);
+  const credit = node.querySelector(".photo-credit");
+  if (photo?.file) credit.href = creditUrl(photo.file); else credit.remove();
 
   node.querySelector(".badge--fuel").textContent = label("fuel_type", car.fuel_type);
   node.querySelector(".badge--grade").textContent = car.condition_grade || "";

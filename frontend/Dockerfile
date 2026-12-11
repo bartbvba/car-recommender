@@ -7,7 +7,7 @@ ENV API_UPSTREAM=http://api:8000 \
 # Bestanden in /etc/nginx/templates/ worden bij het starten ingevuld met de
 # omgevingsvariabelen en als /etc/nginx/conf.d/default.conf weggeschreven.
 COPY default.conf.template /etc/nginx/templates/default.conf.template
-COPY index.html style.css app.js /usr/share/nginx/html/
+COPY index.html style.css app.js car-images.json /usr/share/nginx/html/
 
 EXPOSE 80
 

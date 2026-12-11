@@ -1,0 +1,518 @@
+{
+ "Audi A3": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Audi_A3_8Y_Sedan_IMG_5936.jpg/960px-Audi_A3_8Y_Sedan_IMG_5936.jpg",
+  "file": "Audi_A3_8Y_Sedan_IMG_5936.jpg"
+ },
+ "Audi A4": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Audi_A4_B9_sedans_%28FL%29_1X7A2441.jpg/960px-Audi_A4_B9_sedans_%28FL%29_1X7A2441.jpg",
+  "file": "Audi_A4_B9_sedans_(FL)_1X7A2441.jpg"
+ },
+ "Audi A6": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Audi_A6_C9_IAA_2025_DSC_1920.jpg/960px-Audi_A6_C9_IAA_2025_DSC_1920.jpg",
+  "file": "Audi_A6_C9_IAA_2025_DSC_1920.jpg"
+ },
+ "Audi A8": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2018_Audi_A8_50_TDi_Quattro_Automatic_3.0.jpg/960px-2018_Audi_A8_50_TDi_Quattro_Automatic_3.0.jpg",
+  "file": "2018_Audi_A8_50_TDi_Quattro_Automatic_3.0.jpg"
+ },
+ "Audi Q3": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Audi_Q3_F3_DSC_7494.jpg/960px-Audi_Q3_F3_DSC_7494.jpg",
+  "file": "Audi_Q3_F3_DSC_7494.jpg"
+ },
+ "Audi Q5": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Audi_Q5_2.0_TDI_quattro_S_line_%28GU%29_%E2%80%93_f_13102025.jpg/960px-Audi_Q5_2.0_TDI_quattro_S_line_%28GU%29_%E2%80%93_f_13102025.jpg",
+  "file": "Audi_Q5_2.0_TDI_quattro_S_line_(GU)_–_f_13102025.jpg"
+ },
+ "Audi Q7": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Audi_Q7_4M_FL2_3.0_V6_MHEV_quattro_Satellite_Silver_Metallic_01_%28cropped%29.jpg/960px-Audi_Q7_4M_FL2_3.0_V6_MHEV_quattro_Satellite_Silver_Metallic_01_%28cropped%29.jpg",
+  "file": "Audi_Q7_4M_FL2_3.0_V6_MHEV_quattro_Satellite_Silver_Metallic_01_(cropped).jpg"
+ },
+ "Audi R8": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2018_Audi_R8_Coupe_V10_plus_Front.jpg/960px-2018_Audi_R8_Coupe_V10_plus_Front.jpg",
+  "file": "2018_Audi_R8_Coupe_V10_plus_Front.jpg"
+ },
+ "Audi TT": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg/960px-2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg",
+  "file": "2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg"
+ },
+ "Audi e-tron": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/2020_Audi_e-Tron_Sport_50_Quattro.jpg/960px-2020_Audi_e-Tron_Sport_50_Quattro.jpg",
+  "file": "2020_Audi_e-Tron_Sport_50_Quattro.jpg"
+ },
+ "BMW 3 Series": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/BMW_G20_%282022%29_IMG_7316_%282%29.jpg/960px-BMW_G20_%282022%29_IMG_7316_%282%29.jpg",
+  "file": "BMW_G20_(2022)_IMG_7316_(2).jpg"
+ },
+ "BMW 5 Series": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/BMW_G60_520i_1X7A2443.jpg/960px-BMW_G60_520i_1X7A2443.jpg",
+  "file": "BMW_G60_520i_1X7A2443.jpg"
+ },
+ "BMW 7 Series": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/BMW_730d_%28G11%2C_Facelift%29_%E2%80%93_f_16012021.jpg/960px-BMW_730d_%28G11%2C_Facelift%29_%E2%80%93_f_16012021.jpg",
+  "file": "BMW_730d_(G11,_Facelift)_–_f_16012021.jpg"
+ },
+ "BMW M3": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/BMW_M3_Competition_%28G80%29_IMG_4041.jpg/960px-BMW_M3_Competition_%28G80%29_IMG_4041.jpg",
+  "file": "BMW_M3_Competition_(G80)_IMG_4041.jpg"
+ },
+ "BMW M4": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/2021_BMW_M4_Competition_Automatic_3.0_Front.jpg/960px-2021_BMW_M4_Competition_Automatic_3.0_Front.jpg",
+  "file": "2021_BMW_M4_Competition_Automatic_3.0_Front.jpg"
+ },
+ "BMW X3": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/BMW_G45_20_IMG_3794.jpg/960px-BMW_G45_20_IMG_3794.jpg",
+  "file": "BMW_G45_20_IMG_3794.jpg"
+ },
+ "BMW X5": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_BMW_X5_M50d_Automatic_3.0.jpg/960px-2019_BMW_X5_M50d_Automatic_3.0.jpg",
+  "file": "2019_BMW_X5_M50d_Automatic_3.0.jpg"
+ },
+ "BMW Z4": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/BMW_G29_Z4_M40i_%28Facelift%29_1X7A6946-with-less-seller-info.jpg/960px-BMW_G29_Z4_M40i_%28Facelift%29_1X7A6946-with-less-seller-info.jpg",
+  "file": "BMW_G29_Z4_M40i_(Facelift)_1X7A6946-with-less-seller-info.jpg"
+ },
+ "BMW i4": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/BMW_i4_IMG_6695.jpg/960px-BMW_i4_IMG_6695.jpg",
+  "file": "BMW_i4_IMG_6695.jpg"
+ },
+ "BMW iX": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/BMW_iX_IAA_2021_1X7A0204.jpg/960px-BMW_iX_IAA_2021_1X7A0204.jpg",
+  "file": "BMW_iX_IAA_2021_1X7A0204.jpg"
+ },
+ "Chevrolet Bolt": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/2022_Chevrolet_Bolt_EV_2LT%2C_NYC_official_fleet_1.2.23.jpg/960px-2022_Chevrolet_Bolt_EV_2LT%2C_NYC_official_fleet_1.2.23.jpg",
+  "file": "2022_Chevrolet_Bolt_EV_2LT,_NYC_official_fleet_1.2.23.jpg"
+ },
+ "Chevrolet Camaro": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg/960px-2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg",
+  "file": "2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg"
+ },
+ "Chevrolet Colorado": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/2024_Chevrolet_Colorado_Z71%2C_front_left%2C_09-28-2024.jpg/960px-2024_Chevrolet_Colorado_Z71%2C_front_left%2C_09-28-2024.jpg",
+  "file": "2024_Chevrolet_Colorado_Z71,_front_left,_09-28-2024.jpg"
+ },
+ "Chevrolet Corvette": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/2021_Chevrolet_Corvette_C8.jpg/960px-2021_Chevrolet_Corvette_C8.jpg",
+  "file": "2021_Chevrolet_Corvette_C8.jpg"
+ },
+ "Chevrolet Equinox": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Chevrolet_Equinox_LT_%28III%2C_Facelift%29_%E2%80%93_f_05102022.jpg/960px-Chevrolet_Equinox_LT_%28III%2C_Facelift%29_%E2%80%93_f_05102022.jpg",
+  "file": "Chevrolet_Equinox_LT_(III,_Facelift)_–_f_05102022.jpg"
+ },
+ "Chevrolet Malibu": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Chevrolet_Malibu_LT_%28IX%2C_Facelift%29_%E2%80%93_f_02112024.jpg/960px-Chevrolet_Malibu_LT_%28IX%2C_Facelift%29_%E2%80%93_f_02112024.jpg",
+  "file": "Chevrolet_Malibu_LT_(IX,_Facelift)_–_f_02112024.jpg"
+ },
+ "Chevrolet Silverado": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg/960px-2022_Chevrolet_Silverado_2500HD_High_Country%2C_Front_Left%2C_11-21-2021.jpg",
+  "file": "2022_Chevrolet_Silverado_2500HD_High_Country,_Front_Left,_11-21-2021.jpg"
+ },
+ "Chevrolet Suburban": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2015_Chevrolet_Suburban_1500_LTZ%2C_front_4.18.19.jpg/960px-2015_Chevrolet_Suburban_1500_LTZ%2C_front_4.18.19.jpg",
+  "file": "2015_Chevrolet_Suburban_1500_LTZ,_front_4.18.19.jpg"
+ },
+ "Chevrolet Tahoe": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2022_Chevrolet_Tahoe_RST%2C_front_3.7.22.jpg/960px-2022_Chevrolet_Tahoe_RST%2C_front_3.7.22.jpg",
+  "file": "2022_Chevrolet_Tahoe_RST,_front_3.7.22.jpg"
+ },
+ "Chevrolet Traverse": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2023_Chevrolet_Traverse_LT_3.6_V6_in_Sterling_Gray_Metallic%2C_front_left.jpg/960px-2023_Chevrolet_Traverse_LT_3.6_V6_in_Sterling_Gray_Metallic%2C_front_left.jpg",
+  "file": "2023_Chevrolet_Traverse_LT_3.6_V6_in_Sterling_Gray_Metallic,_front_left.jpg"
+ },
+ "Ford Bronco": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ford_Bronco_%286th_generation%29_Outer_Banks_1X7A0384.jpg/960px-Ford_Bronco_%286th_generation%29_Outer_Banks_1X7A0384.jpg",
+  "file": "Ford_Bronco_(6th_generation)_Outer_Banks_1X7A0384.jpg"
+ },
+ "Ford Edge": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2019_Ford_Edge_SEL_EcoBoost_AWD_2.0L_front_4.6.19.jpg/960px-2019_Ford_Edge_SEL_EcoBoost_AWD_2.0L_front_4.6.19.jpg",
+  "file": "2019_Ford_Edge_SEL_EcoBoost_AWD_2.0L_front_4.6.19.jpg"
+ },
+ "Ford Escape": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/2021_Ford_Escape_Hybrid_SEL_AWD_in_Oxford_White%2C_front_left.jpg/960px-2021_Ford_Escape_Hybrid_SEL_AWD_in_Oxford_White%2C_front_left.jpg",
+  "file": "2021_Ford_Escape_Hybrid_SEL_AWD_in_Oxford_White,_front_left.jpg"
+ },
+ "Ford Explorer": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Ford_Explorer_%28sixth_generation%29_IMG_6063.jpg/960px-Ford_Explorer_%28sixth_generation%29_IMG_6063.jpg",
+  "file": "Ford_Explorer_(sixth_generation)_IMG_6063.jpg"
+ },
+ "Ford F-150": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/2018_Ford_F-150_XLT_Crew_Cab%2C_front_11.10.19.jpg/960px-2018_Ford_F-150_XLT_Crew_Cab%2C_front_11.10.19.jpg",
+  "file": "2018_Ford_F-150_XLT_Crew_Cab,_front_11.10.19.jpg"
+ },
+ "Ford Focus": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2018_Ford_Focus_ST-Line_X_1.0.jpg/960px-2018_Ford_Focus_ST-Line_X_1.0.jpg",
+  "file": "2018_Ford_Focus_ST-Line_X_1.0.jpg"
+ },
+ "Ford Fusion": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2019_Ford_Fusion_Titanium_Energi%2C_front_2.29.20.jpg/960px-2019_Ford_Fusion_Titanium_Energi%2C_front_2.29.20.jpg",
+  "file": "2019_Ford_Fusion_Titanium_Energi,_front_2.29.20.jpg"
+ },
+ "Ford Mustang": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg/960px-Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg",
+  "file": "Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg"
+ },
+ "Ford Ranger": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ford_Ranger_%28T6%2C_P703%29_Wildtrak_IMG_7320.jpg/960px-Ford_Ranger_%28T6%2C_P703%29_Wildtrak_IMG_7320.jpg",
+  "file": "Ford_Ranger_(T6,_P703)_Wildtrak_IMG_7320.jpg"
+ },
+ "Ford Transit": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/2016_Ford_Transit_350_2.2.jpg/960px-2016_Ford_Transit_350_2.2.jpg",
+  "file": "2016_Ford_Transit_350_2.2.jpg"
+ },
+ "Honda Accord": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2023_Honda_Accord_LX%2C_front_left%2C_07-13-2023.jpg/960px-2023_Honda_Accord_LX%2C_front_left%2C_07-13-2023.jpg",
+  "file": "2023_Honda_Accord_LX,_front_left,_07-13-2023.jpg"
+ },
+ "Honda CR-V": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Honda_CR-V_e-HEV_Elegance_AWD_%28VI%29_%E2%80%93_f_14072024.jpg/960px-Honda_CR-V_e-HEV_Elegance_AWD_%28VI%29_%E2%80%93_f_14072024.jpg",
+  "file": "Honda_CR-V_e-HEV_Elegance_AWD_(VI)_–_f_14072024.jpg"
+ },
+ "Honda Civic": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Honda_Civic_e-HEV_Sport_%28XI%29_%E2%80%93_f_30062024.jpg/960px-Honda_Civic_e-HEV_Sport_%28XI%29_%E2%80%93_f_30062024.jpg",
+  "file": "Honda_Civic_e-HEV_Sport_(XI)_–_f_30062024.jpg"
+ },
+ "Honda Civic Type R": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2024_Honda_Civic_Type_R%2C_front_right%2C_06-15-2024.jpg/960px-2024_Honda_Civic_Type_R%2C_front_right%2C_06-15-2024.jpg",
+  "file": "2024_Honda_Civic_Type_R,_front_right,_06-15-2024.jpg"
+ },
+ "Honda Fit": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Honda_Jazz_Hybrid_Executive_%28IV%29_%E2%80%93_f_18102020.jpg/960px-Honda_Jazz_Hybrid_Executive_%28IV%29_%E2%80%93_f_18102020.jpg",
+  "file": "Honda_Jazz_Hybrid_Executive_(IV)_–_f_18102020.jpg"
+ },
+ "Honda HR-V": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg/960px-2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg",
+  "file": "2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg"
+ },
+ "Honda Odyssey": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/6/69/1979_Honda_Odyssey_FL250b.jpg",
+  "file": "1979_Honda_Odyssey_FL250b.jpg"
+ },
+ "Honda Pilot": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/2025_Honda_Pilot.jpg/960px-2025_Honda_Pilot.jpg",
+  "file": "2025_Honda_Pilot.jpg"
+ },
+ "Honda Ridgeline": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2022_Honda_Ridgeline_Touring_in_Sonic_Gray_Pearl%2C_front_left%2C_2024-05-11.jpg/960px-2022_Honda_Ridgeline_Touring_in_Sonic_Gray_Pearl%2C_front_left%2C_2024-05-11.jpg",
+  "file": "2022_Honda_Ridgeline_Touring_in_Sonic_Gray_Pearl,_front_left,_2024-05-11.jpg"
+ },
+ "Hyundai Elantra": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg/960px-2023_Hyundai_Elantra_Limited_in_Silver%2C_front_left%2C_04-04-2026.jpg",
+  "file": "2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg"
+ },
+ "Hyundai Ioniq": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Hyundai_IONIQ_electric_Premium_%E2%80%93_Frontansicht%2C_7._Mai_2017%2C_D%C3%BCsseldorf.jpg/960px-Hyundai_IONIQ_electric_Premium_%E2%80%93_Frontansicht%2C_7._Mai_2017%2C_D%C3%BCsseldorf.jpg",
+  "file": "Hyundai_IONIQ_electric_Premium_–_Frontansicht,_7._Mai_2017,_Düsseldorf.jpg"
+ },
+ "Hyundai Ioniq 5": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Hyundai_Ioniq_5_AWD_Techniq-Paket_%E2%80%93_f_31122024.jpg/960px-Hyundai_Ioniq_5_AWD_Techniq-Paket_%E2%80%93_f_31122024.jpg",
+  "file": "Hyundai_Ioniq_5_AWD_Techniq-Paket_–_f_31122024.jpg"
+ },
+ "Hyundai Kona": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Hyundai_Kona_N_Line_%28SX2%29_DSC_8250.jpg/960px-Hyundai_Kona_N_Line_%28SX2%29_DSC_8250.jpg",
+  "file": "Hyundai_Kona_N_Line_(SX2)_DSC_8250.jpg"
+ },
+ "Hyundai Nexo": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Hyundai_Nexo_IAA_2021_1X7A0241.jpg/960px-Hyundai_Nexo_IAA_2021_1X7A0241.jpg",
+  "file": "Hyundai_Nexo_IAA_2021_1X7A0241.jpg"
+ },
+ "Hyundai Palisade": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Hyundai_Palisade_2.5T_Calligraphy_LX3_Creamy_White_Pearl_%2846%29_%28cropped%29.jpg/960px-Hyundai_Palisade_2.5T_Calligraphy_LX3_Creamy_White_Pearl_%2846%29_%28cropped%29.jpg",
+  "file": "Hyundai_Palisade_2.5T_Calligraphy_LX3_Creamy_White_Pearl_(46)_(cropped).jpg"
+ },
+ "Hyundai Santa Fe": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey%2C_front_left%2C_2024-06-30.jpg/960px-2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey%2C_front_left%2C_2024-06-30.jpg",
+  "file": "2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey,_front_left,_2024-06-30.jpg"
+ },
+ "Hyundai Sonata": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/2024_Hyundai_Sonata_SEL%2C_front_right.jpg/960px-2024_Hyundai_Sonata_SEL%2C_front_right.jpg",
+  "file": "2024_Hyundai_Sonata_SEL,_front_right.jpg"
+ },
+ "Hyundai Tucson": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_%28IV%29_%E2%80%93_f_05072025.jpg/960px-Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_%28IV%29_%E2%80%93_f_05072025.jpg",
+  "file": "Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_(IV)_–_f_05072025.jpg"
+ },
+ "Hyundai i30": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2018_Hyundai_i30_SE_Nav_T-GDi_1.3_Front.jpg/960px-2018_Hyundai_i30_SE_Nav_T-GDi_1.3_Front.jpg",
+  "file": "2018_Hyundai_i30_SE_Nav_T-GDi_1.3_Front.jpg"
+ },
+ "Kia Carnival": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2025_Kia_Carnival_Hybrid_EX%2C_front_right%2C_10-12-2025.jpg/960px-2025_Kia_Carnival_Hybrid_EX%2C_front_right%2C_10-12-2025.jpg",
+  "file": "2025_Kia_Carnival_Hybrid_EX,_front_right,_10-12-2025.jpg"
+ },
+ "Kia EV6": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/2021_Kia_EV6_GT-Line_S.jpg/960px-2021_Kia_EV6_GT-Line_S.jpg",
+  "file": "2021_Kia_EV6_GT-Line_S.jpg"
+ },
+ "Kia Niro": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Kia_Niro_%28SG2%29_PHEV_Leonberg_2022_1X7A0474.jpg/960px-Kia_Niro_%28SG2%29_PHEV_Leonberg_2022_1X7A0474.jpg",
+  "file": "Kia_Niro_(SG2)_PHEV_Leonberg_2022_1X7A0474.jpg"
+ },
+ "Kia Optima": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2022_Kia_K5_GT-Line_in_Pacific_Blue%2C_Front_Left%2C_09-05-2022.jpg/960px-2022_Kia_K5_GT-Line_in_Pacific_Blue%2C_Front_Left%2C_09-05-2022.jpg",
+  "file": "2022_Kia_K5_GT-Line_in_Pacific_Blue,_Front_Left,_09-05-2022.jpg"
+ },
+ "Kia Rio": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/2021_Kia_Rio_3_MHEV_facelift_1.0.jpg/960px-2021_Kia_Rio_3_MHEV_facelift_1.0.jpg",
+  "file": "2021_Kia_Rio_3_MHEV_facelift_1.0.jpg"
+ },
+ "Kia Seltos": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg/960px-Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg",
+  "file": "Kia_Seltos_SP2_PE_Snow_White_Pearl_(17)_(cropped).jpg"
+ },
+ "Kia Sorento": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/2024_Kia_Sorento_X-Line_SX_Prestige_%28facelift%29%2C_front_12.20.24.jpg/960px-2024_Kia_Sorento_X-Line_SX_Prestige_%28facelift%29%2C_front_12.20.24.jpg",
+  "file": "2024_Kia_Sorento_X-Line_SX_Prestige_(facelift),_front_12.20.24.jpg"
+ },
+ "Kia Sportage": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2025_Kia_Sportage_S_front_only.jpg/960px-2025_Kia_Sportage_S_front_only.jpg",
+  "file": "2025_Kia_Sportage_S_front_only.jpg"
+ },
+ "Kia Stinger": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kia_Stinger_Facelift_IMG_4468.jpg/960px-Kia_Stinger_Facelift_IMG_4468.jpg",
+  "file": "Kia_Stinger_Facelift_IMG_4468.jpg"
+ },
+ "Kia Telluride": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/2022_Kia_Telluride_EX_%28facelift%29%2C_front_4.16.23.jpg/960px-2022_Kia_Telluride_EX_%28facelift%29%2C_front_4.16.23.jpg",
+  "file": "2022_Kia_Telluride_EX_(facelift),_front_4.16.23.jpg"
+ },
+ "Lexus ES": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Lexus_ES_350_%28GSZ10%29_IMG_4332.jpg/960px-Lexus_ES_350_%28GSZ10%29_IMG_4332.jpg",
+  "file": "Lexus_ES_350_(GSZ10)_IMG_4332.jpg"
+ },
+ "Lexus GX": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2024_Lexus_GX_550_Luxury%2B%2C_front_12.8.24.jpg/960px-2024_Lexus_GX_550_Luxury%2B%2C_front_12.8.24.jpg",
+  "file": "2024_Lexus_GX_550_Luxury+,_front_12.8.24.jpg"
+ },
+ "Lexus IS": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2021_Lexus_IS300_F-Sport%2C_Front_Left%2C_10-10-2021.jpg/960px-2021_Lexus_IS300_F-Sport%2C_Front_Left%2C_10-10-2021.jpg",
+  "file": "2021_Lexus_IS300_F-Sport,_Front_Left,_10-10-2021.jpg"
+ },
+ "Lexus LC": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2023_Lexus_LC500_in_Atomic_Silver%2C_front_left.jpg/960px-2023_Lexus_LC500_in_Atomic_Silver%2C_front_left.jpg",
+  "file": "2023_Lexus_LC500_in_Atomic_Silver,_front_left.jpg"
+ },
+ "Lexus LS": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/2019_Lexus_LS_500_AWD_beige%2C_front_Hagerty_6.1.19.jpg/960px-2019_Lexus_LS_500_AWD_beige%2C_front_Hagerty_6.1.19.jpg",
+  "file": "2019_Lexus_LS_500_AWD_beige,_front_Hagerty_6.1.19.jpg"
+ },
+ "Lexus LX": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/2018_Lexus_LX_570_%28facelift%29%2C_front_3.24.23.jpg/960px-2018_Lexus_LX_570_%28facelift%29%2C_front_3.24.23.jpg",
+  "file": "2018_Lexus_LX_570_(facelift),_front_3.24.23.jpg"
+ },
+ "Lexus NX": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/2023_Lexus_NX_450h%2C_front_4.5.23.jpg/960px-2023_Lexus_NX_450h%2C_front_4.5.23.jpg",
+  "file": "2023_Lexus_NX_450h,_front_4.5.23.jpg"
+ },
+ "Lexus RC": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/2018_Lexus_RC_300h_F_Sport_LSS%2B_CVT_2.5.jpg/960px-2018_Lexus_RC_300h_F_Sport_LSS%2B_CVT_2.5.jpg",
+  "file": "2018_Lexus_RC_300h_F_Sport_LSS+_CVT_2.5.jpg"
+ },
+ "Lexus RX": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Lexus_RX_500h_F_SPORT%2B_%28V%29_%E2%80%93_f_14072024.jpg/960px-Lexus_RX_500h_F_SPORT%2B_%28V%29_%E2%80%93_f_14072024.jpg",
+  "file": "Lexus_RX_500h_F_SPORT+_(V)_–_f_14072024.jpg"
+ },
+ "Lexus UX": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Lexus_UX_250h_IMG_2810.jpg/960px-Lexus_UX_250h_IMG_2810.jpg",
+  "file": "Lexus_UX_250h_IMG_2810.jpg"
+ },
+ "Mazda CX-30": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Mazda_CX-30_Touring%2C_2020_front.jpg/960px-Mazda_CX-30_Touring%2C_2020_front.jpg",
+  "file": "Mazda_CX-30_Touring,_2020_front.jpg"
+ },
+ "Mazda CX-5": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic%2C_front_right.jpg/960px-2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic%2C_front_right.jpg",
+  "file": "2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic,_front_right.jpg"
+ },
+ "Mazda CX-50": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/2023_Mazda_CX-50_GT_in_Zircon_Sand_Metallic%2C_Front_Left%2C_06-18-2022.jpg/960px-2023_Mazda_CX-50_GT_in_Zircon_Sand_Metallic%2C_Front_Left%2C_06-18-2022.jpg",
+  "file": "2023_Mazda_CX-50_GT_in_Zircon_Sand_Metallic,_Front_Left,_06-18-2022.jpg"
+ },
+ "Mazda CX-9": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Mazda_CX-9_%28TC%29_1X7A0316.jpg/960px-Mazda_CX-9_%28TC%29_1X7A0316.jpg",
+  "file": "Mazda_CX-9_(TC)_1X7A0316.jpg"
+ },
+ "Mazda CX-90": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2024_Mazda_CX-90_Mild_Hybrid_Inline_6_Turbo_GS-L_AWD_in_Deep_Crystal_Blue_Mica%2C_Front_Left%2C_09-10-2023.jpg/960px-2024_Mazda_CX-90_Mild_Hybrid_Inline_6_Turbo_GS-L_AWD_in_Deep_Crystal_Blue_Mica%2C_Front_Left%2C_09-10-2023.jpg",
+  "file": "2024_Mazda_CX-90_Mild_Hybrid_Inline_6_Turbo_GS-L_AWD_in_Deep_Crystal_Blue_Mica,_Front_Left,_09-10-2023.jpg"
+ },
+ "Mazda MX-30": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/2021_Mazda_MX-30_Front.jpg/960px-2021_Mazda_MX-30_Front.jpg",
+  "file": "2021_Mazda_MX-30_Front.jpg"
+ },
+ "Mazda MX-5": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mazda_Roadster_%28MX-5%29_by_Negawa_Bridge_%28cropped%29.jpg/960px-Mazda_Roadster_%28MX-5%29_by_Negawa_Bridge_%28cropped%29.jpg",
+  "file": "Mazda_Roadster_(MX-5)_by_Negawa_Bridge_(cropped).jpg"
+ },
+ "Mazda Mazda2": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2021_Mazda2_GT_Sport_NAV_MHEV_1.5_Front.jpg/960px-2021_Mazda2_GT_Sport_NAV_MHEV_1.5_Front.jpg",
+  "file": "2021_Mazda2_GT_Sport_NAV_MHEV_1.5_Front.jpg"
+ },
+ "Mazda Mazda3": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mazda3_SKYACTIV-G.jpg/960px-Mazda3_SKYACTIV-G.jpg",
+  "file": "Mazda3_SKYACTIV-G.jpg"
+ },
+ "Mazda Mazda6": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/2018_Mazda6_Sport_NAV%2B_Diesel_2.2_Front.jpg/960px-2018_Mazda6_Sport_NAV%2B_Diesel_2.2_Front.jpg",
+  "file": "2018_Mazda6_Sport_NAV+_Diesel_2.2_Front.jpg"
+ },
+ "Mercedes-Benz A-Class": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Front.jpg/960px-2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Front.jpg",
+  "file": "2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Front.jpg"
+ },
+ "Mercedes-Benz C-Class": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mercedes-Benz_W206_IMG_6380.jpg/960px-Mercedes-Benz_W206_IMG_6380.jpg",
+  "file": "Mercedes-Benz_W206_IMG_6380.jpg"
+ },
+ "Mercedes-Benz CLA": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Mercedes-Benz_C118_IMG_2673.jpg/960px-Mercedes-Benz_C118_IMG_2673.jpg",
+  "file": "Mercedes-Benz_C118_IMG_2673.jpg"
+ },
+ "Mercedes-Benz E-Class": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mercedes-Benz_W214_1X7A1841.jpg/960px-Mercedes-Benz_W214_1X7A1841.jpg",
+  "file": "Mercedes-Benz_W214_1X7A1841.jpg"
+ },
+ "Mercedes-Benz EQS": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Mercedes-Benz_V297_Classic-Days_2022_DSC_0016.jpg/960px-Mercedes-Benz_V297_Classic-Days_2022_DSC_0016.jpg",
+  "file": "Mercedes-Benz_V297_Classic-Days_2022_DSC_0016.jpg"
+ },
+ "Mercedes-Benz G-Class": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg/960px-Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg",
+  "file": "Mercedes-Benz_W463_G_350_BlueTEC_01_(cropped).jpg"
+ },
+ "Mercedes-Benz GLC": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Mercedes-Benz_X254_1X7A6343.jpg/960px-Mercedes-Benz_X254_1X7A6343.jpg",
+  "file": "Mercedes-Benz_X254_1X7A6343.jpg"
+ },
+ "Mercedes-Benz GLE": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Mercedes-Benz_GLE_350_d_4MATIC_AMG_Line_%28V_167%29_%E2%80%93_f_18042021.jpg/960px-Mercedes-Benz_GLE_350_d_4MATIC_AMG_Line_%28V_167%29_%E2%80%93_f_18042021.jpg",
+  "file": "Mercedes-Benz_GLE_350_d_4MATIC_AMG_Line_(V_167)_–_f_18042021.jpg"
+ },
+ "Mercedes-Benz GLS": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Mercedes-Benz_X167_IMG_5259.jpg/960px-Mercedes-Benz_X167_IMG_5259.jpg",
+  "file": "Mercedes-Benz_X167_IMG_5259.jpg"
+ },
+ "Mercedes-Benz S-Class": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/2026_Mercedes-Benz_V223_IMG_7632.jpg/960px-2026_Mercedes-Benz_V223_IMG_7632.jpg",
+  "file": "2026_Mercedes-Benz_V223_IMG_7632.jpg"
+ },
+ "Nissan 370Z": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2012-2017_Nissan_Fairlady_Z.jpg/960px-2012-2017_Nissan_Fairlady_Z.jpg",
+  "file": "2012-2017_Nissan_Fairlady_Z.jpg"
+ },
+ "Nissan Altima": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/2024_Nissan_Altima_SR%2C_front_left%2C_05-05-2025.jpg/960px-2024_Nissan_Altima_SR%2C_front_left%2C_05-05-2025.jpg",
+  "file": "2024_Nissan_Altima_SR,_front_left,_05-05-2025.jpg"
+ },
+ "Nissan GT-R": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/2009-2010_Nissan_GT-R_%28R35%29_coupe_01.jpg/960px-2009-2010_Nissan_GT-R_%28R35%29_coupe_01.jpg",
+  "file": "2009-2010_Nissan_GT-R_(R35)_coupe_01.jpg"
+ },
+ "Nissan Leaf": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Nissan_Leaf_%28ZE2%29_autoMOBIL_T%C3%BCbingen_2025_DSC_2752.jpg/960px-Nissan_Leaf_%28ZE2%29_autoMOBIL_T%C3%BCbingen_2025_DSC_2752.jpg",
+  "file": "Nissan_Leaf_(ZE2)_autoMOBIL_Tübingen_2025_DSC_2752.jpg"
+ },
+ "Nissan Micra": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/2015_Nissan_Micra_SR_in_Brilliant_Silver%2C_front_right%2C_2024-10-11.jpg/960px-2015_Nissan_Micra_SR_in_Brilliant_Silver%2C_front_right%2C_2024-10-11.jpg",
+  "file": "2015_Nissan_Micra_SR_in_Brilliant_Silver,_front_right,_2024-10-11.jpg"
+ },
+ "Nissan Navara": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Nissan_Navara_D23_FL_2.5_VL_Calibre_4x2_Lunar_Metallic_Gray_diplomatic.jpg/960px-Nissan_Navara_D23_FL_2.5_VL_Calibre_4x2_Lunar_Metallic_Gray_diplomatic.jpg",
+  "file": "Nissan_Navara_D23_FL_2.5_VL_Calibre_4x2_Lunar_Metallic_Gray_diplomatic.jpg"
+ },
+ "Nissan Pathfinder": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/2023_Nissan_Pathfinder_Platinum_4WD_in_Baja_Storm_Metallic%2C_front_left.jpg/960px-2023_Nissan_Pathfinder_Platinum_4WD_in_Baja_Storm_Metallic%2C_front_left.jpg",
+  "file": "2023_Nissan_Pathfinder_Platinum_4WD_in_Baja_Storm_Metallic,_front_left.jpg"
+ },
+ "Nissan Rogue": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/2024_Nissan_Rogue_SV_Moonroof_in_Gun_Metallic%2C_front_right%2C_2026-06-14.jpg/960px-2024_Nissan_Rogue_SV_Moonroof_in_Gun_Metallic%2C_front_right%2C_2026-06-14.jpg",
+  "file": "2024_Nissan_Rogue_SV_Moonroof_in_Gun_Metallic,_front_right,_2026-06-14.jpg"
+ },
+ "Nissan Sentra": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/2024_Nissan_Sentra_%28B18%29_DSC_3754.jpg/960px-2024_Nissan_Sentra_%28B18%29_DSC_3754.jpg",
+  "file": "2024_Nissan_Sentra_(B18)_DSC_3754.jpg"
+ },
+ "Nissan X-Trail": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/2023_Nissan_X-Trail_Ti_front.jpg/960px-2023_Nissan_X-Trail_Ti_front.jpg",
+  "file": "2023_Nissan_X-Trail_Ti_front.jpg"
+ },
+ "Toyota Camry": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg/960px-2018_Toyota_Camry_%28ASV70R%29_Ascent_sedan_%282018-08-27%29_01.jpg",
+  "file": "2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-08-27)_01.jpg"
+ },
+ "Toyota Corolla": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Toyota_Corolla_Hybrid_%28E210%29_IMG_4338.jpg/960px-Toyota_Corolla_Hybrid_%28E210%29_IMG_4338.jpg",
+  "file": "Toyota_Corolla_Hybrid_(E210)_IMG_4338.jpg"
+ },
+ "Toyota Highlander": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Toyota_Highlander_Hybrid_%28XU70%29_1X7A6356.jpg/960px-Toyota_Highlander_Hybrid_%28XU70%29_1X7A6356.jpg",
+  "file": "Toyota_Highlander_Hybrid_(XU70)_1X7A6356.jpg"
+ },
+ "Toyota Hilux": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg/960px-2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg",
+  "file": "2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg"
+ },
+ "Toyota Land Cruiser": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/2021_Toyota_Land_Cruiser_300_3.4_ZX_%28Colombia%29_front_view_04.png/960px-2021_Toyota_Land_Cruiser_300_3.4_ZX_%28Colombia%29_front_view_04.png",
+  "file": "2021_Toyota_Land_Cruiser_300_3.4_ZX_(Colombia)_front_view_04.png"
+ },
+ "Toyota Prius": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Toyota_Prius_2.0_HEV_Limited_%28V%29_%E2%80%93_f_18112022.jpg/960px-Toyota_Prius_2.0_HEV_Limited_%28V%29_%E2%80%93_f_18112022.jpg",
+  "file": "Toyota_Prius_2.0_HEV_Limited_(V)_–_f_18112022.jpg"
+ },
+ "Toyota RAV4": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof%2C_front_left.jpg/960px-2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof%2C_front_left.jpg",
+  "file": "2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof,_front_left.jpg"
+ },
+ "Toyota Sienna": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2021_Toyota_Sienna_XLE_Hybrid%2C_front_12.21.21.jpg/960px-2021_Toyota_Sienna_XLE_Hybrid%2C_front_12.21.21.jpg",
+  "file": "2021_Toyota_Sienna_XLE_Hybrid,_front_12.21.21.jpg"
+ },
+ "Toyota Supra": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2020_Toyota_GR_Supra_%28United_States%29.png/960px-2020_Toyota_GR_Supra_%28United_States%29.png",
+  "file": "2020_Toyota_GR_Supra_(United_States).png"
+ },
+ "Toyota Yaris": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg/960px-2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg",
+  "file": "2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg"
+ },
+ "Volkswagen Amarok": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/VW_Amarok_3.0_TDI_4Motion_Style_%28II%29_%E2%80%93_f_05072025.jpg/960px-VW_Amarok_3.0_TDI_4Motion_Style_%28II%29_%E2%80%93_f_05072025.jpg",
+  "file": "VW_Amarok_3.0_TDI_4Motion_Style_(II)_–_f_05072025.jpg"
+ },
+ "Volkswagen Arteon": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2018_Volkswagen_Arteon_2.0.jpg/960px-2018_Volkswagen_Arteon_2.0.jpg",
+  "file": "2018_Volkswagen_Arteon_2.0.jpg"
+ },
+ "Volkswagen Golf": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2020_Volkswagen_Golf_Style_1.5_Front.jpg/960px-2020_Volkswagen_Golf_Style_1.5_Front.jpg",
+  "file": "2020_Volkswagen_Golf_Style_1.5_Front.jpg"
+ },
+ "Volkswagen ID.3": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2020_Volkswagen_ID.3_1st_Front.jpg/960px-2020_Volkswagen_ID.3_1st_Front.jpg",
+  "file": "2020_Volkswagen_ID.3_1st_Front.jpg"
+ },
+ "Volkswagen ID.4": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/2025_Volkswagen_ID4_Pro_Redspot_front.jpg/960px-2025_Volkswagen_ID4_Pro_Redspot_front.jpg",
+  "file": "2025_Volkswagen_ID4_Pro_Redspot_front.jpg"
+ },
+ "Volkswagen Jetta": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2025_Volkswagen_Jetta_SEL%2C_front_3.28.25.jpg/960px-2025_Volkswagen_Jetta_SEL%2C_front_3.28.25.jpg",
+  "file": "2025_Volkswagen_Jetta_SEL,_front_3.28.25.jpg"
+ },
+ "Volkswagen Passat": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/VW_Passat_Variant_Elegance_%28B9%29_%E2%80%93_f_18052025.jpg/960px-VW_Passat_Variant_Elegance_%28B9%29_%E2%80%93_f_18052025.jpg",
+  "file": "VW_Passat_Variant_Elegance_(B9)_–_f_18052025.jpg"
+ },
+ "Volkswagen Polo": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/VW_Polo_beats_%28VI%29_%E2%80%93_f_03032019.jpg/960px-VW_Polo_beats_%28VI%29_%E2%80%93_f_03032019.jpg",
+  "file": "VW_Polo_beats_(VI)_–_f_03032019.jpg"
+ },
+ "Volkswagen Tiguan": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Volkswagen_Tiguan_III_IMG_8823_%28cropped%29.jpg/960px-Volkswagen_Tiguan_III_IMG_8823_%28cropped%29.jpg",
+  "file": "Volkswagen_Tiguan_III_IMG_8823_(cropped).jpg"
+ },
+ "Volkswagen Touareg": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Volkswagen_Touareg_%282023%29_IMG_2080.jpg/960px-Volkswagen_Touareg_%282023%29_IMG_2080.jpg",
+  "file": "Volkswagen_Touareg_(2023)_IMG_2080.jpg"
+ }
+}
