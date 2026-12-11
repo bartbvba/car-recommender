@@ -3,110 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AutoMatch – vind je volgende auto</title>
+  <title>AutoMatch – tweedehands auto's op maat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F28A4B'/%3E%3Cpath d='M14 38l4-10c1-3 3-4 6-4h16c3 0 5 1 6 4l4 10v6H14z' fill='%231E2761'/%3E%3Ccircle cx='22' cy='44' r='5' fill='%23fff'/%3E%3Ccircle cx='42' cy='44' r='5' fill='%23fff'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181d'/%3E%3Cpath d='M8 21h16M10 21l2-6h8l2 6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
-  <header class="hero">
-    <nav class="nav">
-      <a class="brand" href="/">
-        <span class="brand-mark">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 38l5-12c1.5-3.5 4-5 7.5-5h19c3.5 0 6 1.5 7.5 5l5 12v7H10z"/><circle cx="20" cy="45" r="6"/><circle cx="44" cy="45" r="6"/></svg>
-        </span>
-        AutoMatch
-      </a>
-      <div class="nav-right">
-        <span id="status" class="status status--loading"><span class="dot"></span><span class="status-text">Verbinden…</span></span>
-        <a class="nav-link" id="docs-link" href="http://localhost:8000/docs" target="_blank" rel="noopener">API-docs ↗</a>
-      </div>
-    </nav>
-
-    <div class="hero-content">
-      <p class="eyebrow">Car Recommender · persoonlijk advies</p>
-      <h1>Vind de auto die <span class="accent">bij jou past</span>.</h1>
-      <p class="lead" id="lead">De populairste wagens uit duizenden advertenties, gefilterd op wat jij zoekt.</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="/">Auto<span>Match</span></a>
+      <nav class="topnav">
+        <a href="#voor-jou">Voor jou</a>
+        <a href="#aanbod">Aanbod</a>
+        <a id="docs-link" href="http://localhost:8000/docs" target="_blank" rel="noopener">API</a>
+      </nav>
+      <span id="status" class="status status--loading"><span class="dot"></span><span class="status-text">Verbinden…</span></span>
     </div>
-
-    <form id="search" class="search" autocomplete="off">
-      <label class="field">
-        <span>Carrosserie</span>
-        <select name="body_type"><option value="">Alle</option></select>
-      </label>
-      <label class="field">
-        <span>Brandstof</span>
-        <select name="fuel_type"><option value="">Alle</option></select>
-      </label>
-      <label class="field">
-        <span>Prijsklasse</span>
-        <select name="price_segment"><option value="">Alle</option></select>
-      </label>
-      <label class="field">
-        <span>Merk</span>
-        <select name="make"><option value="">Alle</option></select>
-      </label>
-      <label class="field">
-        <span>Max. prijs</span>
-        <div class="input-prefix">
-          <span>€</span>
-          <input name="max_price" type="number" min="1000" step="500" placeholder="geen limiet">
-        </div>
-      </label>
-      <label class="field field--small">
-        <span>Aantal</span>
-        <select name="limit">
-          <option>6</option><option selected>12</option><option>24</option><option>50</option>
-        </select>
-      </label>
-      <button class="btn btn--primary" type="submit">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        Zoeken
-      </button>
-    </form>
   </header>
+
+  <section class="intro">
+    <div class="container">
+      <h1>Tweedehands auto's,<br>gesorteerd op wat jij zoekt.</h1>
+      <p class="lead" id="lead">Zoek in duizenden advertenties. Markeer wat je bevalt, dan leren we wat bij je past.</p>
+
+      <form id="search" class="search" autocomplete="off">
+        <label class="field">
+          <span>Carrosserie</span>
+          <select name="body_type"><option value="">Alle</option></select>
+        </label>
+        <label class="field">
+          <span>Brandstof</span>
+          <select name="fuel_type"><option value="">Alle</option></select>
+        </label>
+        <label class="field">
+          <span>Prijsklasse</span>
+          <select name="price_segment"><option value="">Alle</option></select>
+        </label>
+        <label class="field">
+          <span>Merk</span>
+          <select name="make"><option value="">Alle</option></select>
+        </label>
+        <label class="field">
+          <span>Max. prijs (€)</span>
+          <input name="max_price" type="number" min="1000" step="500" placeholder="Geen limiet">
+        </label>
+        <label class="field field--small">
+          <span>Toon</span>
+          <select name="limit">
+            <option>6</option><option selected>12</option><option>24</option><option>50</option>
+          </select>
+        </label>
+        <button class="btn btn--primary" type="submit">Zoeken</button>
+      </form>
+    </div>
+  </section>
 
   <main class="container">
     <section id="similar-section" class="section section--similar" hidden>
       <div class="section-head">
         <div>
-          <p class="eyebrow eyebrow--dark">Omdat je deze auto bekeek</p>
           <h2 id="similar-title">Vergelijkbare auto's</h2>
           <p class="muted" id="similar-sub"></p>
         </div>
-        <button class="btn btn--ghost" id="similar-close" type="button">✕ Sluiten</button>
+        <button class="btn btn--text" id="similar-close" type="button">Sluiten</button>
       </div>
       <div id="similar-grid" class="grid"></div>
     </section>
 
-    <section id="compare-section" class="section section--compare">
-      <div class="section-head">
+    <section id="compare-section" class="section">
+      <div class="section-head" id="voor-jou">
         <div>
-          <p class="eyebrow eyebrow--dark">Milestone 4 · personalisatie</p>
-          <h2>Baseline vs. voor jou</h2>
-          <p class="muted" id="profile-text">Klik op ♡ bij auto's die je leuk vindt: rechts verandert de lijst mee.</p>
+          <h2>Voor jou</h2>
+          <p class="muted" id="profile-text">Markeer auto's met ♡ en de rechterlijst past zich aan.</p>
         </div>
-        <button class="btn btn--ghost" id="likes-clear" type="button" hidden>Favorieten wissen</button>
+        <button class="btn btn--text" id="likes-clear" type="button" hidden>Favorieten wissen</button>
       </div>
       <div class="compare">
         <div class="compare-col">
-          <h3>Baseline <span class="muted">· populairst</span></h3>
+          <div class="compare-head">
+            <h3>Standaard</h3>
+            <span class="muted">meest bekeken</span>
+          </div>
           <ol id="compare-baseline" class="mini-list"></ol>
         </div>
         <div class="compare-col compare-col--personal">
-          <h3>Voor jou <span class="muted" id="likes-count">· 0 favorieten</span></h3>
+          <div class="compare-head">
+            <h3>Op maat</h3>
+            <span class="muted" id="likes-count">0 favorieten</span>
+          </div>
           <ol id="compare-personal" class="mini-list"></ol>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="aanbod">
       <div class="section-head">
         <div>
-          <p class="eyebrow eyebrow--dark">Aanbevolen</p>
-          <h2 id="results-title">Populairste auto's</h2>
+          <h2 id="results-title">Aanbod</h2>
           <p class="muted" id="results-sub"></p>
         </div>
       </div>
@@ -116,38 +111,38 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span><strong>AutoMatch</strong> · Cloud &amp; Ops-project · Thomas More</span>
-      <span class="muted">Frontend (nginx) → API (FastAPI) → recommender + AI-agent (Azure OpenAI)</span>
+      <span class="wordmark wordmark--small">Auto<span>Match</span></span>
+      <span class="muted">Cloud &amp; Ops · Thomas More · Azure Container Apps + Azure OpenAI</span>
     </div>
   </footer>
 
-  <button id="chat-toggle" class="chat-toggle" type="button" hidden>💬 Vraag het de assistent</button>
+  <button id="chat-toggle" class="chat-toggle" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    Advies vragen
+  </button>
   <aside id="chat" class="chat" hidden>
     <div class="chat-head">
-      <div><strong>AutoMatch-assistent</strong><span class="muted">AI · Azure OpenAI</span></div>
-      <button class="btn btn--ghost btn--small" id="chat-close" type="button">✕</button>
+      <div>
+        <strong>Adviseur</strong>
+        <span>Stel je vraag over budget, verbruik of onderhoud</span>
+      </div>
+      <button class="btn btn--text" id="chat-close" type="button" aria-label="Sluiten">Sluiten</button>
     </div>
     <div id="chat-log" class="chat-log">
-      <div class="msg msg--bot">Hoi! Vertel me wat je zoekt, bv. <em>"een zuinige gezinswagen onder €20.000"</em>. Ik hou ook rekening met je ♥ favorieten, kan auto's vergelijken en kosten per jaar berekenen.</div>
+      <div class="msg msg--bot">Waar ben je naar op zoek? Bijvoorbeeld: <em>een zuinige gezinswagen onder €20.000</em>. Ik hou rekening met je favorieten en kan auto's vergelijken of de kosten per jaar berekenen.</div>
     </div>
     <form id="chat-form" class="chat-form" autocomplete="off">
-      <input name="q" placeholder="Typ je vraag…" maxlength="500" required>
-      <button class="btn btn--primary btn--small" type="submit">Stuur</button>
+      <input name="q" placeholder="Typ je vraag" maxlength="500" required>
+      <button class="btn btn--primary btn--small" type="submit">Verstuur</button>
     </form>
   </aside>
 
   <template id="card-template">
     <article class="card">
-      <div class="card-visual">
+      <div class="card-top">
         <span class="badge badge--fuel"></span>
         <span class="badge badge--grade" title="Staat van de auto"></span>
-        <button class="like-btn" type="button" aria-label="Favoriet" title="Favoriet">♡</button>
-        <svg class="car" viewBox="0 0 220 90" aria-hidden="true">
-          <path class="car-body" d="M14 62c0-8 4-13 12-15l30-6 22-17c5-4 10-6 17-6h46c7 0 12 2 17 6l22 17 16 4c6 2 10 7 10 13v6c0 3-2 5-5 5H19c-3 0-5-2-5-5z"/>
-          <path class="car-window" d="M84 28c4-3 8-5 13-5h20v20H64zM124 23h20c5 0 9 2 13 5l17 15h-50z"/>
-          <circle class="car-wheel" cx="58" cy="69" r="14"/><circle class="car-hub" cx="58" cy="69" r="6"/>
-          <circle class="car-wheel" cx="168" cy="69" r="14"/><circle class="car-hub" cx="168" cy="69" r="6"/>
-        </svg>
+        <button class="like-btn" type="button" aria-label="Favoriet" title="Bewaar als favoriet">♡</button>
       </div>
       <div class="card-body">
         <p class="card-make"></p>
@@ -156,18 +151,18 @@
         <p class="card-price"></p>
         <dl class="specs"></dl>
         <div class="popularity">
-          <div class="popularity-label"><span>Populariteit</span><strong></strong></div>
+          <div class="popularity-label"><span>Interesse</span><strong></strong></div>
           <div class="bar"><span></span></div>
         </div>
       </div>
       <div class="card-foot">
         <span class="location muted"></span>
-        <button class="btn btn--small btn--outline similar-btn" type="button">Vergelijkbare →</button>
+        <button class="btn btn--text similar-btn" type="button">Vergelijkbaar</button>
       </div>
     </article>
   </template>
 
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

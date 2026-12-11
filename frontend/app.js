@@ -54,10 +54,10 @@ async function init() {
 
   try {
     const health = await api("/health");
-    setStatus("ok", `${num.format(health.cars_loaded)} auto's`);
+    setStatus("ok", `${num.format(health.cars_loaded)} advertenties`);
     $("#chat-toggle").hidden = !health.agent_enabled;
     $("#lead").textContent =
-      `De populairste wagens uit ${num.format(health.cars_loaded)} advertenties, gefilterd op wat jij zoekt.`;
+      `Zoek in ${num.format(health.cars_loaded)} advertenties. Markeer wat je bevalt, dan leren we wat bij je past.`;
   } catch {
     setStatus("error", "API niet bereikbaar");
   }
@@ -93,7 +93,7 @@ async function search() {
 
   try {
     const result = await api(`/recommendations/popular?${params}`);
-    $("#results-title").textContent = result.count ? `${result.count} populairste auto's` : "Populairste auto's";
+    $("#results-title").textContent = result.count ? `Aanbod · ${result.count} auto's` : "Aanbod";
     renderCards(grid, result.items, "Geen auto's gevonden", "Probeer minder filters of een hogere maximumprijs.");
   } catch (err) {
     renderError(grid, err);
@@ -112,7 +112,7 @@ async function compare() {
   const params = new URLSearchParams({ limit: 6 });
   for (const [k, v] of Object.entries(data)) if (k !== "limit") params.set(k, v);
 
-  $("#likes-count").textContent = `· ${likes.length} favoriet${likes.length === 1 ? "" : "en"}`;
+  $("#likes-count").textContent = `${likes.length} favoriet${likes.length === 1 ? "" : "en"}`;
   $("#likes-clear").hidden = !likes.length;
   try {
     const [base, personal] = await Promise.all([
@@ -121,7 +121,8 @@ async function compare() {
     ]);
     if (run !== compareRun) return;
     renderMiniList($("#compare-baseline"), base.items, "popularity_score");
-    renderMiniList($("#compare-personal"), personal.items, "match_score");
+    // Nog geen favorieten: dan is "op maat" gelijk aan standaard en tonen we de interesse-score.
+    renderMiniList($("#compare-personal"), personal.items, personal.profile.liked_count ? "match_score" : "popularity_score");
     $("#profile-text").textContent = describeProfile(personal.profile);
   } catch (err) {
     $("#profile-text").textContent = `Vergelijking niet beschikbaar: ${err.message}`;
@@ -129,14 +130,14 @@ async function compare() {
 }
 
 function describeProfile(p) {
-  if (!p.liked_count) return "Klik op ♡ bij auto's die je leuk vindt: rechts verandert de lijst mee.";
+  if (!p.liked_count) return "Markeer auto's met ♡ en de rechterlijst past zich aan.";
   const parts = [
     ...p.body_types.slice(0, 2).map((v) => label("body_type", cap(v))),
     ...p.fuel_types.slice(0, 2).map((v) => label("fuel_type", cap(v))),
     p.target_price ? `± ${eur.format(p.target_price)}` : null,
     p.target_power_hp ? `± ${p.target_power_hp} pk` : null,
   ].filter(Boolean);
-  return `Jouw profiel (uit ${p.liked_count} favoriet${p.liked_count === 1 ? "" : "en"}): ${parts.join(" · ")}`;
+  return `Op basis van ${p.liked_count} favoriet${p.liked_count === 1 ? "" : "en"}: ${parts.join(", ")}.`;
 }
 const cap = (v) => v.replace(/\b\w/g, (c) => c.toUpperCase()).replace("Suv", "SUV").replace("Plug-In", "Plug-in");
 
@@ -150,7 +151,7 @@ function miniItem(car, scoreField = "match_score") {
   li.className = "mini";
   li.dataset.fuel = car.fuel_type;
   const score = car[scoreField];
-  const scoreLabel = scoreField === "match_score" ? "match" : "populair";
+  const scoreLabel = scoreField === "match_score" ? "match" : "interesse";
   li.innerHTML = `
     <span class="mini-dot"></span>
     <div class="mini-main">
@@ -174,8 +175,8 @@ function describeFilters(params) {
     if (params.get(key)) parts.push(label(key, params.get(key)));
   }
   if (params.get("max_price")) parts.push(`max. ${eur.format(params.get("max_price"))}`);
-  const filters = parts.length ? parts.join(" · ") : "Alle auto's";
-  return `${filters} — gesorteerd op populariteit, één per model, enkel beschikbaar.`;
+  const filters = parts.length ? parts.join(", ") : "Alle auto's";
+  return `${filters}. Meest bekeken eerst, één per model, enkel beschikbaar.`;
 }
 
 // ---------- Vergelijkbare auto's ----------
@@ -193,7 +194,7 @@ async function showSimilar(vehicleId) {
     ]);
     $("#similar-title").textContent = `Vergelijkbaar met de ${car.make} ${car.model}`;
     $("#similar-sub").textContent =
-      `Zelfde carrosserie (${label("body_type", car.body_type)}) en prijsklasse (${label("price_segment", car.price_segment)}), ` +
+      `Zelfde carrosserie (${label("body_type", car.body_type)}) en prijsklasse (${label("price_segment", car.price_segment).toLowerCase()}), ` +
       `${label("fuel_type", car.fuel_type).toLowerCase()} eerst.`;
     renderCards(grid, result.items, "Geen vergelijkbare auto's", "Er zijn geen andere beschikbare auto's in deze categorie.");
   } catch (err) {
@@ -205,7 +206,7 @@ async function showSimilar(vehicleId) {
 function renderCards(grid, cars, emptyTitle, emptyText) {
   grid.replaceChildren();
   if (!cars.length) {
-    grid.innerHTML = `<div class="empty"><div class="icon">🔍</div><h3>${emptyTitle}</h3><p class="muted">${emptyText}</p></div>`;
+    grid.innerHTML = `<div class="empty"><h3>${emptyTitle}</h3><p class="muted">${emptyText}</p></div>`;
     return;
   }
   cars.forEach((car, i) => grid.append(buildCard(car, i)));
@@ -259,7 +260,7 @@ function showSkeletons(grid, count) {
 }
 
 function renderError(grid, err) {
-  grid.innerHTML = `<div class="empty"><div class="icon">⚠️</div><h3>Er ging iets mis</h3><p class="muted">${escapeHtml(err.message)}. Draait de API?</p></div>`;
+  grid.innerHTML = `<div class="empty"><h3>Er ging iets mis</h3><p class="muted">${escapeHtml(err.message)}. Draait de API?</p></div>`;
 }
 
 function escapeHtml(text) {
@@ -273,7 +274,7 @@ async function sendChat(text) {
   const log = $("#chat-log");
   addMessage("user", text);
   chatHistory.push({ role: "user", content: text });
-  const typing = addMessage("bot", "Even nadenken…");
+  const typing = addMessage("bot", "Bezig met zoeken…");
   typing.classList.add("msg--typing");
   $("#chat-form").elements.q.disabled = true;
 
@@ -291,7 +292,7 @@ async function sendChat(text) {
     if (res.tools_used.length) {
       const tools = document.createElement("small");
       tools.className = "msg-tools";
-      tools.textContent = `🔧 tools: ${[...new Set(res.tools_used)].join(", ")}`;
+      tools.textContent = `Gebruikte tools: ${[...new Set(res.tools_used)].join(", ")}`;
       msg.append(tools);
     }
   } catch (err) {
